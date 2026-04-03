@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Güvenlik başlıkları -->
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; script-src-attr 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://cdnjs.cloudflare.com; base-uri 'self'; form-action 'self';">
+<!-- SEO & Sosyal medya -->
+<title>MyBistro — Speisekarte · Wetzikon</title>
+<meta name="description" content="MyBistro Wetzikon — Pizza, Pasta, Kebab, Burger online bestellen. Lieferung & Abholung. Tel: 044 911 53 53">
+<meta name="robots" content="index, follow">
+<meta property="og:type"        content="restaurant">
+<meta property="og:title"       content="MyBistro Wetzikon — Online Bestellen">
+<meta property="og:description" content="Pizza, Pasta, Kebab, Burger — Lieferung & Abholung. Tel: 044 911 53 53">
+<meta property="og:url"         content="https://mybistro.ch">
+<meta property="og:locale"      content="de_CH">
+<meta name="twitter:card"       content="summary">
+<meta name="twitter:title"      content="MyBistro Wetzikon">
+<meta name="twitter:description" content="Pizza, Pasta, Kebab online bestellen. Lieferung & Abholung.">
+<!-- Favicon (SVG inline) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23E8211A'/><text y='24' x='4' font-size='22'>🍕</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ──────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#FFD000;--red:#E8211A;--dark:#111010;--cream:#FFFDF5;
+  --green:#16a34a;--radius:14px;--nav:56px;
+}
+body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:#ddd;border-radius:2px}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+
+/* ── HELPERS ───────────────────────────────────────────────────── */
+.uppercase{text-transform:uppercase;letter-spacing:.4px}
+.fw9{font-weight:900}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* ── BUTTONS ───────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  cursor:pointer;border:none;font-family:'Barlow',sans-serif;font-weight:800;
+  text-transform:uppercase;letter-spacing:.4px;transition:transform .12s,box-shadow .12s;
+  user-select:none;-webkit-tap-highlight-color:transparent}
+.btn:active:not(:disabled){transform:translateY(1px)!important;box-shadow:none!important}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-gold{background:var(--gold);color:var(--dark);border:2px solid var(--dark);
+  border-radius:12px;padding:9px 16px;font-size:13px;
+  box-shadow:3px 3px 0 var(--dark)}
+.btn-gold:not(:disabled):hover{box-shadow:4px 4px 0 var(--dark);transform:translate(-1px,-1px)}
+.btn-red{background:var(--red);color:#fff;border:2px solid var(--dark);
+  border-radius:var(--radius);padding:14px 22px;font-size:14px;
+  box-shadow:4px 4px 0 var(--dark)}
+.btn-red:not(:disabled):hover{box-shadow:5px 5px 0 var(--dark);transform:translate(-1px,-1px)}
+.btn-dark{background:var(--dark);color:var(--gold);border:2px solid var(--dark);
+  border-radius:12px;padding:9px 16px;font-size:13px}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);
+  border-radius:12px;padding:10px 18px;font-size:13px}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:6px 12px!important;font-size:11px!important;border-radius:9px!important}
+
+/* ── TAG CHIPS ─────────────────────────────────────────────────── */
+.tag{display:inline-flex;align-items:center;font-size:9px;font-weight:800;
+  padding:2px 6px;border-radius:4px;border:1px solid}
+.tag-vegan{background:#dcfce7;color:#15803d;border-color:#86efac}
+.tag-spicy{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+.tag-opts{background:#fefce8;color:#b45309;border-color:#fde047}
+.tag-star{background:#1c1c1c;color:var(--gold);border-color:#444}
+
+/* ── FORM FIELDS ───────────────────────────────────────────────── */
+.field{width:100%;border:2px solid var(--dark);border-radius:12px;
+  padding:11px 13px;font-family:'Barlow',sans-serif;font-weight:600;
+  font-size:14px;background:#fff;outline:none;transition:border-color .15s}
+.field:focus{border-color:var(--red)}
+.field.err{border-color:var(--red);background:#fff5f5}
+.flabel{display:block;font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:1.5px;color:#777;margin-bottom:5px}
+.ferr{color:var(--red);font-size:11px;font-weight:700;margin-top:4px;display:none}
+
+/* ══════════════════════════════════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  height:var(--nav);background:var(--dark);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;border-bottom:2px solid #1a1a1a
+}
+.nav-logo{font-weight:900;font-size:22px;letter-spacing:-.5px;line-height:1;text-decoration:none}
+.nav-logo span:first-child{color:#fff}
+.nav-logo span:last-child{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-tel{
+  display:flex;align-items:center;gap:5px;
+  background:var(--red);color:#fff;border:none;border-radius:10px;
+  padding:7px 13px;font-weight:800;font-size:12px;text-transform:uppercase;
+  text-decoration:none;letter-spacing:.3px;cursor:pointer
+}
+/* Hide text on very small screens, keep icon */
+@media(max-width:379px){.nav-tel .tel-text{display:none}}
+
+/* Cart button */
+#cart-btn{position:relative}
+.cart-badge{
+  position:absolute;top:-8px;right:-8px;
+  background:var(--red);color:#fff;border-radius:50%;
+  width:18px;height:18px;font-size:10px;font-weight:900;
+  border:2px solid var(--dark);display:none;align-items:center;justify-content:center
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   HERO
+══════════════════════════════════════════════════════════════════ */
+#hero{padding-top:var(--nav);background:var(--dark)}
+.hero-inner{
+  max-width:960px;margin:0 auto;padding:36px 16px 44px;
+  display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap
+}
+.hero-eyebrow{color:var(--gold);font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:2px;margin-bottom:9px}
+.hero-h1{color:#fff;font-size:clamp(52px,8vw,72px);font-weight:900;line-height:.95;margin-bottom:14px}
+.hero-h1 .y{color:var(--gold)}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.hero-tag{background:rgba(255,255,255,.1);color:rgba(255,255,255,.85);
+  font-size:12px;font-weight:700;padding:4px 11px;border-radius:20px}
+.hero-cta{display:flex;gap:9px;flex-wrap:wrap}
+/* Status box */
+.status-box{
+  flex-shrink:0;border-radius:20px;border:2px solid;padding:18px 22px;
+  text-align:center;min-width:164px;transition:all .3s
+}
+.status-box.open{border-color:#22c55e;background:rgba(34,197,94,.12)}
+.status-box.closed{border-color:var(--red);background:rgba(232,33,26,.1)}
+.status-dot{font-size:26px;margin-bottom:5px}
+.status-title{color:#fff;font-weight:900;font-size:17px;text-transform:uppercase}
+.status-sub{color:rgba(255,255,255,.45);font-size:11px;font-weight:600;margin-top:3px}
+.status-eta{color:#4ade80;font-size:11px;font-weight:800;margin-top:7px}
+
+/* Closed banner */
+#closed-bar{
+  background:var(--red);border-bottom:3px solid var(--dark);
+  padding:9px 16px;text-align:center;color:#fff;
+  font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;display:none
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   MENU SECTION
+══════════════════════════════════════════════════════════════════ */
+#menu-section{max-width:960px;margin:0 auto;padding:32px 16px}
+.menu-heading{font-size:34px;font-weight:900;text-transform:uppercase;
+  letter-spacing:-1px;margin-bottom:18px}
+
+/* ── Category tabs wrapper with scroll arrows ─────────────────── */
+.cat-tabs-wrap{
+  display:flex;align-items:center;gap:5px;
+  margin-bottom:18px
+}
+.cat-arrow{
+  flex-shrink:0;width:34px;height:34px;border-radius:50%;background:#fff;
+  border:2px solid var(--dark);cursor:pointer;font-size:14px;font-weight:900;
+  display:none;align-items:center;justify-content:center;
+  box-shadow:2px 2px 0 var(--dark);transition:all .13s;line-height:1
+}
+.cat-arrow:hover{background:var(--gold)}
+@media(min-width:520px){.cat-arrow{display:flex}}
+
+#cat-tabs{
+  flex:1;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;
+  scrollbar-width:none;scroll-behavior:smooth
+}
+#cat-tabs::-webkit-scrollbar{display:none}
+.cat-tab{
+  flex-shrink:0;display:flex;align-items:center;gap:6px;
+  padding:8px 14px;border-radius:12px;border:2px solid #e5e7eb;
+  background:#fff;font-weight:800;font-size:12px;text-transform:uppercase;
+  cursor:pointer;transition:all .13s;white-space:nowrap
+}
+.cat-tab:hover{border-color:var(--dark)}
+.cat-tab.active{border-color:var(--dark);background:var(--gold);box-shadow:3px 3px 0 var(--dark)}
+
+/* ── Category header ──────────────────────────────────────────── */
+#cat-head{
+  background:linear-gradient(125deg,var(--dark),#2c2c2c);
+  border:2px solid var(--dark);border-radius:18px;
+  padding:20px 24px;margin-bottom:14px;
+  display:flex;align-items:center;gap:14px
+}
+.ch-emoji{font-size:46px}
+.ch-name{font-size:26px;font-weight:900;color:#fff;text-transform:uppercase}
+.ch-count{font-size:11px;color:rgba(255,255,255,.4);font-weight:700;margin-top:2px}
+
+/* ── Cat tabs wrapper with left/right scroll arrows ───────────── */
+
+/* ── Items GRID (vertical, no horizontal scroll) ──────────────── */
+#items-scroll{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(268px,1fr));
+  gap:10px
+}
+
+/* ── Item card ─────────────────────────────────────────────────── */
+.item-card{
+  background:#fff;border:2px solid var(--dark);border-radius:var(--radius);
+  padding:14px 14px 12px;display:flex;flex-direction:column;gap:0;
+  transition:all .13s;position:relative
+}
+.item-card:hover{box-shadow:4px 4px 0 var(--dark);transform:translate(-1px,-1px)}
+.item-card.in-cart{background:#FFF8DC;border-color:var(--gold)}
+.item-card.unavail{opacity:.5;filter:grayscale(.8)}
+.item-top{flex:1;margin-bottom:10px}
+.item-name{font-weight:900;font-size:13px;text-transform:uppercase;
+  line-height:1.25;margin-bottom:5px;display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.item-desc{font-size:11px;color:#999;font-weight:600;line-height:1.45;
+  /* show full description, no clamp */}
+.item-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price-chip{
+  background:var(--gold);border:1.5px solid var(--dark);border-radius:8px;
+  padding:5px 9px;font-weight:900;font-size:14px;white-space:nowrap
+}
+.add-btn{
+  width:40px;height:40px;flex-shrink:0;border-radius:11px;
+  border:2px solid var(--dark);background:var(--dark);color:var(--gold);
+  font-weight:900;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;transition:all .13s
+}
+.add-btn:hover:not(:disabled){background:var(--red);color:#fff}
+.add-btn.in-cart{background:var(--red);color:#fff;box-shadow:2px 2px 0 var(--dark)}
+.add-btn:disabled{opacity:.35;cursor:not-allowed}
+.qty-dot{
+  position:absolute;top:-7px;right:-7px;
+  background:var(--gold);color:var(--dark);border:1.5px solid var(--dark);
+  border-radius:50%;font-size:9px;width:16px;height:16px;
+  display:flex;align-items:center;justify-content:center;font-weight:900
+}
+/* Unavailable badge */
+.unavail-badge{
+  position:absolute;top:8px;right:8px;
+  background:var(--red);color:#fff;font-size:9px;font-weight:800;
+  padding:2px 7px;border-radius:5px;border:1px solid #b91c1c
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   INFO BAR
+══════════════════════════════════════════════════════════════════ */
+#info-bar{background:var(--gold);border-top:2px solid var(--dark);border-bottom:2px solid var(--dark)}
+.info-inner{
+  max-width:960px;margin:0 auto;padding:22px 16px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center
+}
+.iinfo-icon{font-size:22px;margin-bottom:4px}
+.iinfo-label{font-weight:900;font-size:12px;text-transform:uppercase;margin-bottom:3px}
+.iinfo-text{font-size:12px;font-weight:600;line-height:1.65}
+@media(max-width:480px){.info-inner{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--dark);color:rgba(255,255,255,.35);font-size:11px;
+  text-align:center;padding:22px 16px;font-weight:600;line-height:1.9}
+
+/* FAB */
+#fab-tel{position:fixed;bottom:14px;left:14px;z-index:29;
+  background:var(--gold);color:var(--dark);border:2px solid var(--dark);
+  border-radius:12px;padding:11px 15px;font-weight:800;font-size:13px;
+  text-decoration:none;text-transform:uppercase;box-shadow:3px 3px 0 var(--dark);
+  display:none}
+@media(max-width:599px){#fab-tel{display:block}}
+
+/* ══════════════════════════════════════════════════════════════════
+   OVERLAY
+══════════════════════════════════════════════════════════════════ */
+#overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;
+  opacity:0;pointer-events:none;transition:opacity .2s
+}
+#overlay.show{opacity:1;pointer-events:auto}
+
+/* ══════════════════════════════════════════════════════════════════
+   CART DRAWER
+══════════════════════════════════════════════════════════════════ */
+#cart-drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:201;
+  width:390px;max-width:100vw;background:var(--cream);
+  border-left:2px solid var(--dark);display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  box-shadow:-8px 0 40px rgba(0,0,0,.2)
+}
+#cart-drawer.show{transform:translateX(0)}
+.drawer-head{background:var(--dark);padding:14px 16px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0}
+.drawer-title{font-weight:900;font-size:19px;color:var(--gold);text-transform:uppercase}
+.drawer-body{flex:1;overflow-y:auto;padding:11px;display:flex;flex-direction:column;gap:8px}
+.drawer-foot{padding:13px;border-top:2px solid var(--dark);background:#fff;flex-shrink:0}
+
+/* Empty state */
+.cart-empty-state{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:9px;padding:50px 0;text-align:center}
+.ces-icon{font-size:48px}
+.ces-title{font-weight:900;font-size:19px;text-transform:uppercase}
+.ces-sub{font-size:13px;color:#bbb;font-weight:600}
+
+/* Cart row */
+.cart-row{background:#fff;border:2px solid var(--dark);border-radius:12px;
+  padding:11px 12px;display:flex;align-items:center;gap:9px}
+.cr-info{flex:1;min-width:0}
+.cr-name{font-weight:800;font-size:12px;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.cr-opts{font-size:10px;color:#888;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cr-price{color:var(--red);font-weight:700;font-size:11px;margin-top:1px}
+.qty-ctrl{display:flex;align-items:center;border:2px solid var(--dark);
+  border-radius:9px;overflow:hidden;flex-shrink:0}
+.qc-btn{width:32px;height:32px;background:var(--dark);color:var(--gold);border:none;
+  cursor:pointer;font-weight:900;font-size:16px;display:flex;align-items:center;
+  justify-content:center;transition:background .1s}
+.qc-btn:hover{background:var(--red)}
+.qc-num{width:24px;text-align:center;font-weight:900;font-size:13px}
+.cr-sub{background:var(--gold);border:1.5px solid var(--dark);border-radius:7px;
+  padding:3px 8px;font-weight:900;font-size:12px;white-space:nowrap;flex-shrink:0}
+
+/* Total */
+.total-bar{background:var(--dark);border-radius:12px;padding:11px 14px;
+  display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.total-lbl{color:#fff;font-weight:800;font-size:12px;text-transform:uppercase}
+.total-amt{color:var(--gold);font-weight:900;font-size:24px}
+.clear-btn{width:100%;background:none;border:none;color:#bbb;font-size:12px;
+  font-weight:700;margin-top:7px;cursor:pointer;padding:4px}
+.clear-btn:hover{color:var(--dark)}
+
+/* ══════════════════════════════════════════════════════════════════
+   OPTIONS MODAL
+══════════════════════════════════════════════════════════════════ */
+#opts-modal{
+  position:fixed;inset:0;z-index:300;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s
+}
+#opts-modal.show{opacity:1;pointer-events:auto}
+#opts-modal .mbg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.opts-box{
+  position:relative;width:100%;max-width:480px;
+  background:var(--cream);border-radius:24px 24px 0 0;
+  border:2px solid var(--dark);max-height:88vh;overflow-y:auto;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)
+}
+#opts-modal.show .opts-box{transform:translateY(0)}
+.opts-head{
+  position:sticky;top:0;z-index:1;background:var(--gold);
+  border-bottom:2px solid var(--dark);border-radius:22px 22px 0 0;
+  padding:14px 16px;display:flex;justify-content:space-between;align-items:center
+}
+.opts-head-name{font-weight:900;font-size:17px;text-transform:uppercase}
+.opts-body{padding:16px;display:flex;flex-direction:column;gap:14px}
+.og-title{font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:1.5px;color:#777;margin-bottom:7px}
+.og-choice{
+  display:flex;align-items:center;gap:10px;
+  border:2px solid #e5e7eb;border-radius:11px;padding:10px 12px;
+  cursor:pointer;transition:all .13s;background:#fff;margin-bottom:5px
+}
+.og-choice:hover{border-color:var(--dark)}
+.og-choice.sel{border-color:var(--dark);background:var(--gold);box-shadow:3px 3px 0 var(--dark)}
+.og-indicator{width:17px;height:17px;border-radius:50%;border:2px solid var(--dark);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.og-indicator.radio.checked{background:var(--dark)}
+.og-indicator.radio.checked::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.og-indicator.chk{border-radius:4px}
+.og-indicator.chk.checked{background:var(--dark);color:var(--gold);font-size:10px}
+.og-choice-label{font-weight:700;font-size:13px;flex:1}
+.og-pm{font-size:11px;color:#888;font-weight:700}
+/* Removable ingredients */
+.ingr-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.ingr-tag{display:inline-flex;align-items:center;gap:4px;
+  background:#fff;border:2px solid #e5e7eb;border-radius:8px;
+  padding:5px 9px;cursor:pointer;font-weight:700;font-size:12px;transition:all .13s}
+.ingr-tag:hover{border-color:var(--red)}
+.ingr-tag.removed{background:#fee2e2;border-color:var(--red);color:var(--red);text-decoration:line-through}
+/* Price preview */
+.opts-price-preview{background:var(--dark);border-radius:12px;padding:13px}
+.opp-row{display:flex;justify-content:space-between;margin-bottom:5px}
+.opp-name{color:#fff;font-size:12px;font-weight:700}
+.opp-price{color:var(--gold);font-size:12px;font-weight:900}
+.opp-total{display:flex;justify-content:space-between;
+  border-top:1px solid #333;padding-top:9px;margin-top:5px}
+.opp-total-lbl{color:#fff;font-weight:800;font-size:12px;text-transform:uppercase}
+.opp-total-price{color:var(--gold);font-weight:900;font-size:22px}
+
+/* ══════════════════════════════════════════════════════════════════
+   CHECKOUT MODAL
+══════════════════════════════════════════════════════════════════ */
+#co-modal{
+  position:fixed;inset:0;z-index:310;
+  display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s
+}
+#co-modal.show{opacity:1;pointer-events:auto}
+#co-modal .mbg{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.co-box{
+  position:relative;width:100%;max-width:480px;
+  background:var(--cream);border-radius:24px 24px 0 0;
+  border:2px solid var(--dark);max-height:94vh;overflow-y:auto;
+  transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)
+}
+#co-modal.show .co-box{transform:translateY(0)}
+.co-head{
+  position:sticky;top:0;z-index:1;background:var(--gold);
+  border-bottom:2px solid var(--dark);border-radius:22px 22px 0 0;
+  padding:14px 16px;display:flex;justify-content:space-between;align-items:center
+}
+.co-head-title{font-weight:900;font-size:19px;text-transform:uppercase}
+.co-body{padding:16px;display:flex;flex-direction:column;gap:12px}
+/* Toggle row */
+.tog-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.tog-btn{
+  padding:11px;border-radius:12px;border:2px solid #e5e7eb;
+  background:#fff;font-weight:800;font-size:13px;text-transform:uppercase;
+  cursor:pointer;transition:all .13s;text-align:center
+}
+.tog-btn:hover{border-color:var(--dark)}
+.tog-btn.active{border-color:var(--dark);background:var(--gold);box-shadow:3px 3px 0 var(--dark)}
+/* Info banner */
+.info-banner{border-radius:13px;border:2px solid;padding:12px 14px;
+  display:flex;gap:11px;align-items:center}
+.info-banner.pickup{background:#FFF8DC;border-color:var(--gold)}
+.info-banner.delivery{background:#eff6ff;border-color:#93c5fd}
+.ib-icon{font-size:22px;flex-shrink:0}
+.ib-title{font-weight:800;font-size:13px;text-transform:uppercase;margin-bottom:2px}
+.ib-sub{font-size:11px;color:#888;font-weight:600}
+/* Delivery address fields */
+#deliv-fields{display:none;flex-direction:column;gap:9px}
+/* Order summary */
+.co-sum{background:var(--dark);border-radius:12px;padding:14px}
+.cos-head{color:var(--gold);font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:1.5px;margin-bottom:9px}
+.cos-row{display:flex;justify-content:space-between;margin-bottom:5px}
+.cos-name{color:#fff;font-size:12px;font-weight:700}
+.cos-price{color:var(--gold);font-size:12px;font-weight:900}
+.cos-total{display:flex;justify-content:space-between;
+  border-top:1px solid #333;padding-top:9px;margin-top:5px}
+.cos-total-lbl{color:#fff;font-weight:800;font-size:12px;text-transform:uppercase}
+.cos-total-price{color:var(--gold);font-weight:900;font-size:22px}
+/* Success */
+.co-success{padding:36px 16px;text-align:center}
+.css-icon{font-size:56px;margin-bottom:12px}
+.css-title{font-weight:900;font-size:21px;text-transform:uppercase;margin-bottom:6px}
+.css-num{font-size:13px;color:#666;font-weight:600;margin-bottom:12px}
+.css-eta{font-size:12px;color:#999;font-weight:600}
+.prog{height:5px;background:#f3f3f3;border-radius:3px;overflow:hidden;margin-top:16px}
+.prog-fill{height:100%;background:var(--red);border-radius:3px;
+  width:0;animation:pf 3.2s linear forwards}
+@keyframes pf{to{width:100%}}
+
+/* ══════════════════════════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════════════════════════ */
+#toast{
+  position:fixed;top:65px;right:14px;z-index:999;
+  background:var(--dark);color:var(--gold);border:2px solid var(--gold);
+  border-radius:12px;padding:10px 15px;font-weight:800;font-size:13px;
+  box-shadow:0 8px 28px rgba(0,0,0,.4);max-width:260px;
+  transform:translateX(130%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+  pointer-events:none
+}
+#toast.show{transform:translateX(0)}
+
+/* ══════════════════════════════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════════════════════════════ */
+@media(max-width:520px){
+  .hero-inner{padding:28px 14px 36px}
+  #items-scroll{grid-template-columns:1fr}
+}
+
+/* ── Impressum / Datenschutz Modal ──────────────────────────────── */
+#legal-modal{
+  position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;
+  justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#legal-modal.open{opacity:1;pointer-events:all}
+#legal-modal.open .legal-sheet{transform:translateY(0)}
+.legal-sheet{
+  background:#1a1816;border:1px solid rgba(255,255,255,.1);
+  border-radius:20px 20px 0 0;width:100%;max-width:680px;max-height:88vh;
+  overflow-y:auto;padding:0;
+  transform:translateY(60px);transition:transform .28s cubic-bezier(.2,.8,.3,1);
+}
+.legal-sheet::-webkit-scrollbar{width:3px}
+.legal-sheet::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+.legal-handle{width:36px;height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin:10px auto 0}
+.legal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;
+  background:#1a1816;z-index:1;
+}
+.legal-head h2{font-size:16px;font-weight:700;color:#fff}
+.legal-close{
+  background:rgba(255,255,255,.08);border:none;color:rgba(255,255,255,.6);
+  border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;font-size:12px;
+}
+.legal-close:hover{background:rgba(255,255,255,.15);color:#fff}
+.legal-body{padding:20px 24px 32px;color:rgba(255,255,255,.75);font-size:14px;line-height:1.7}
+.legal-body h3{color:#fff;font-size:14px;font-weight:700;margin:20px 0 6px;letter-spacing:.3px}
+.legal-body h3:first-child{margin-top:0}
+.legal-body p{margin-bottom:10px}
+.legal-body a{color:var(--gold);text-decoration:none}
+.legal-body a:hover{text-decoration:underline}
+.legal-body hr{border:none;border-top:1px solid rgba(255,255,255,.08);margin:16px 0}
+.legal-mbg{position:fixed;inset:0;z-index:8999;background:rgba(0,0,0,.6);
+           opacity:0;pointer-events:none;transition:opacity .2s}
+.legal-mbg.open{opacity:1;pointer-events:all}
+
+/* ── Cookie Banner ───────────────────────────────────────────────── */
+#cookie-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:8500;
+  background:#111010;border-top:1px solid rgba(255,255,255,.1);
+  padding:12px 20px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.7);
+  transform:translateY(100%);transition:transform .3s ease;
+}
+#cookie-banner.show{transform:translateY(0)}
+.cookie-txt a{color:var(--gold);text-decoration:none}
+.cookie-btn{
+  background:var(--gold);color:#111;border:none;border-radius:8px;
+  padding:7px 16px;font-weight:700;cursor:pointer;font-family:inherit;
+  font-size:12px;white-space:nowrap;flex-shrink:0;
+}
+.cookie-btn:hover{opacity:.88}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════════════════ -->
+<nav id="navbar" aria-label="Hauptnavigation">
+  <a href="#menu-section" class="nav-logo" aria-label="MyBistro Startseite">
+    <span>MY</span><span>BISTRO</span>
+  </a>
+  <div class="nav-right">
+    <a href="tel:0449115353" class="nav-tel btn" aria-label="Jetzt anrufen">
+      📞 <span class="tel-text">044 911 53 53</span>
+    </a>
+    <button class="btn btn-gold btn-sm" id="cart-btn" onclick="openCart()" aria-label="Warenkorb öffnen">
+      🛒 Warenkorb
+      <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════════════════ -->
+<header id="hero">
+  <div class="hero-inner">
+    <div>
+      <a href="https://maps.google.com/?q=Usterstrasse+89,+8620+Wetzikon"
+         target="_blank" rel="noopener noreferrer"
+         class="hero-eyebrow" style="display:inline-block;text-decoration:none;cursor:pointer;color:var(--gold)">
+        📍 Wetzikon · Usterstrasse 89 ↗
+      </a>
+      <h1 class="hero-h1"><span>MY</span><span class="y">BISTRO</span></h1>
+      <div class="hero-tags" aria-label="Küche">
+        <span class="hero-tag">🍕 Pizza</span>
+        <span class="hero-tag">🍝 Pasta</span>
+        <span class="hero-tag">🌯 Kebab</span>
+        <span class="hero-tag">🍔 Burger</span>
+        <span class="hero-tag">🌮 Tacos</span>
+        <span class="hero-tag">🌿 Vegan</span>
+      </div>
+      <div class="hero-cta">
+        <a href="tel:0449115353" class="btn btn-red">Jetzt anrufen</a>
+        <button class="btn btn-ghost"
+          onclick="document.getElementById('menu-section').scrollIntoView({behavior:'smooth'})">
+          Speisekarte ↓
+        </button>
+      </div>
+    </div>
+    <div class="status-box open" id="status-box" role="status" aria-live="polite">
+      <div class="status-dot">🟢</div>
+      <div class="status-title">Geöffnet</div>
+      <div class="status-sub">Mo–Fr 10:30–22:00</div>
+      <div class="status-eta">⏱ Abholung ~20 Min</div>
+    </div>
+  </div>
+</header>
+
+<div id="closed-bar" role="alert">🔴 Aktuell geschlossen · Öffnet um 10:30 Uhr</div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     MENU
+════════════════════════════════════════════════════════════════ -->
+<main id="menu-section" aria-label="Speisekarte">
+  <h2 class="menu-heading">Speisekarte</h2>
+
+  <!-- Category tabs with scroll arrows -->
+  <div class="cat-tabs-wrap">
+    <button class="cat-arrow" id="cat-arr-left"
+      onclick="scrollCatTabs(-1)" aria-label="Kategorien nach links">‹</button>
+    <nav id="cat-tabs" aria-label="Kategorien"></nav>
+    <button class="cat-arrow" id="cat-arr-right"
+      onclick="scrollCatTabs(1)" aria-label="Kategorien nach rechts">›</button>
+  </div>
+
+  <!-- Category header -->
+  <div id="cat-head" role="region" aria-live="polite">
+    <span class="ch-emoji" id="ch-emoji">🍕</span>
+    <div>
+      <div class="ch-name" id="ch-name">Pizza</div>
+      <div class="ch-count" id="ch-count"></div>
+    </div>
+  </div>
+
+  <!-- Items grid -->
+  <div id="items-scroll" role="list"></div>
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     INFO BAR
+════════════════════════════════════════════════════════════════ -->
+<section id="info-bar" aria-label="Kontakt und Öffnungszeiten">
+  <div class="info-inner">
+    <div>
+      <div class="iinfo-icon">📍</div>
+      <div class="iinfo-label">Adresse</div>
+      <div class="iinfo-text">
+        <a href="https://maps.google.com/?q=Usterstrasse+89,+8620+Wetzikon"
+           target="_blank" rel="noopener noreferrer"
+           style="text-decoration:underline;font-weight:700;cursor:pointer">
+          Usterstrasse 89<br>8620 Wetzikon
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="iinfo-icon">📞</div>
+      <div class="iinfo-label">Telefon</div>
+      <div class="iinfo-text">
+        <a href="tel:0449115353"
+           style="text-decoration:underline;font-weight:800;font-size:15px;display:inline-block">
+          044 911 53 53
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="iinfo-icon">🕐</div>
+      <div class="iinfo-label">Öffnungszeiten</div>
+      <div class="iinfo-text">Mo–Fr 10:30–22:00<br>Sa 11:00–22:00<br>So 11:00–21:30</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 MyBistro · Usterstrasse 89 · 8620 Wetzikon · <a href="https://mybistro.ch">mybistro.ch</a></p>
+  <p>Fleischherkunft: Poulet CH/BR · Lamm NZ/AU · Kalb &amp; Rind CH</p>
+  <p style="margin-top:8px;font-size:12px">
+    <button onclick="openLegal('impressum')" style="background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline;font-size:12px;font-family:inherit;padding:0">Impressum</button>
+    &nbsp;·&nbsp;
+    <button onclick="openLegal('datenschutz')" style="background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline;font-size:12px;font-family:inherit;padding:0">Datenschutzerklärung</button>
+    &nbsp;·&nbsp;
+    <button onclick="openLegal('privacy')" style="background:none;border:none;color:inherit;cursor:pointer;text-decoration:underline;font-size:12px;font-family:inherit;padding:0">Privacy Policy</button>
+    &nbsp;·&nbsp;
+    <a href="tel:0449115353" style="color:inherit">044 911 53 53</a>
+  </p>
+</footer>
+
+<!-- Mobile FAB -->
+<a href="tel:0449115353" id="fab-tel" aria-label="Anrufen">📞 Anrufen</a>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     OVERLAYS
+════════════════════════════════════════════════════════════════ -->
+<div id="overlay" onclick="closeAllModals()" aria-hidden="true"></div>
+
+<!-- CART DRAWER -->
+<aside id="cart-drawer" aria-label="Warenkorb" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="drawer-title">
+      Warenkorb
+      <span id="drawer-badge" style="background:var(--red);color:#fff;border-radius:50%;
+        font-size:10px;padding:1px 6px;display:none;margin-left:4px"></span>
+    </span>
+    <button class="btn btn-gold btn-sm" onclick="closeCart()" aria-label="Warenkorb schließen">✕</button>
+  </div>
+  <div class="drawer-body" id="cart-rows" role="list"></div>
+  <div class="drawer-foot" id="drawer-foot" style="display:none">
+    <div class="total-bar">
+      <span class="total-lbl">Total</span>
+      <span class="total-amt" id="cart-total-display" aria-live="polite">CHF 0.00</span>
+    </div>
+    <button class="btn btn-red" style="width:100%" onclick="openCheckout()">Bestellen →</button>
+    <button class="clear-btn" onclick="clearCart()">Warenkorb leeren</button>
+  </div>
+</aside>
+
+<!-- OPTIONS MODAL -->
+<div id="opts-modal" role="dialog" aria-modal="true" aria-label="Optionen wählen">
+  <div class="mbg" onclick="closeOpts()"></div>
+  <div class="opts-box">
+    <div class="opts-head">
+      <span class="opts-head-name" id="opts-item-name"></span>
+      <button class="btn btn-dark btn-sm" onclick="closeOpts()" aria-label="Schließen">✕</button>
+    </div>
+    <div class="opts-body" id="opts-body"></div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="co-modal" role="dialog" aria-modal="true" aria-label="Bestellung aufgeben">
+  <div class="mbg" onclick="closeCheckout()"></div>
+  <div class="co-box">
+    <div class="co-head">
+      <span class="co-head-title" id="co-title">Bestellung aufgeben</span>
+      <button class="btn btn-dark btn-sm" onclick="closeCheckout()" aria-label="Schließen">✕</button>
+    </div>
+
+    <!-- FORM -->
+    <div id="co-form" class="co-body">
+      <!-- Honeypot — bot koruması, gerçek kullanıcılar görmez -->
+      <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true">
+        <label for="f-website">Website</label>
+        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <!-- Order type -->
+      <div>
+        <label class="flabel">Bestellart</label>
+        <div class="tog-row">
+          <button class="tog-btn active" id="tog-pickup" onclick="setOrderType('pickup')">🏃 Abholung</button>
+          <button class="tog-btn" id="tog-delivery" onclick="setOrderType('delivery')">🛵 Lieferung</button>
+        </div>
+      </div>
+
+      <!-- Info banner -->
+      <div id="co-banner" class="info-banner pickup">
+        <div class="ib-icon">🏃</div>
+        <div>
+          <div class="ib-title">Abholung · ca. 20 Min</div>
+          <div class="ib-sub">Usterstrasse 89, 8620 Wetzikon</div>
+        </div>
+      </div>
+
+      <!-- Delivery fields -->
+      <div id="deliv-fields" style="display:none">
+        <div>
+          <label class="flabel" for="f-street">Strasse &amp; Hausnummer *</label>
+          <input class="field" id="f-street" type="text" placeholder="Musterstrasse 12"
+            maxlength="120" autocomplete="street-address">
+          <p class="ferr" id="e-street"></p>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px">
+          <div>
+            <label class="flabel" for="f-plz">PLZ *</label>
+            <input class="field" id="f-plz" type="text" placeholder="8620"
+              maxlength="4" inputmode="numeric" autocomplete="postal-code">
+            <p class="ferr" id="e-plz"></p>
+          </div>
+          <div>
+            <label class="flabel" for="f-city">Ort *</label>
+            <input class="field" id="f-city" type="text" placeholder="Wetzikon"
+              maxlength="60" autocomplete="address-level2">
+            <p class="ferr" id="e-city"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div>
+        <label class="flabel" for="f-name">Name *</label>
+        <input class="field" id="f-name" type="text" placeholder="Ihr Name"
+          maxlength="60" autocomplete="given-name">
+        <p class="ferr" id="e-name"></p>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label class="flabel" for="f-phone">Telefon *</label>
+        <input class="field" id="f-phone" type="tel" placeholder="079 123 45 67"
+          maxlength="20" autocomplete="tel">
+        <p style="color:#aaa;font-size:10px;font-weight:600;margin-top:3px">
+          Format: 079 123 45 67 oder +41 79 123 45 67
+        </p>
+        <p class="ferr" id="e-phone"></p>
+      </div>
+
+      <!-- Email (optional) -->
+      <div>
+        <label class="flabel" for="f-email">
+          E-Mail <span style="font-weight:600;font-size:10px;text-transform:none;opacity:.6">(optional)</span>
+        </label>
+        <input class="field" id="f-email" type="email" placeholder="ihre@email.ch"
+          maxlength="120" autocomplete="email">
+        <p class="ferr" id="e-email"></p>
+      </div>
+
+      <!-- Notes -->
+      <div>
+        <label class="flabel" for="f-notes">Anmerkungen</label>
+        <textarea class="field" id="f-notes" rows="2" maxlength="300"
+          placeholder="Allergien, Wünsche..." style="resize:none"></textarea>
+      </div>
+
+      <!-- Payment -->
+      <div>
+        <label class="flabel">Zahlung</label>
+        <div class="tog-row">
+          <button class="tog-btn active" id="tog-cash" onclick="setPayment('cash')">💵 Bar</button>
+          <button class="tog-btn" id="tog-card" onclick="setPayment('card')">💳 Karte</button>
+        </div>
+      </div>
+
+      <!-- Order summary -->
+      <div class="co-sum">
+        <div class="cos-head">Bestellübersicht</div>
+        <div id="co-items-list"></div>
+        <div class="cos-total">
+          <span class="cos-total-lbl">Total</span>
+          <span class="cos-total-price" id="co-grand-total">CHF 0.00</span>
+        </div>
+      </div>
+
+      <p class="ferr" id="e-general" style="font-size:13px"></p>
+      <button class="btn btn-red" style="width:100%" id="submit-btn" onclick="submitOrder()">
+        Jetzt bestellen 🍕
+      </button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="co-success" style="display:none" class="co-success">
+      <div class="css-icon">🎉</div>
+      <div class="css-title" id="css-title">Danke!</div>
+      <div class="css-num" id="css-num">Bestellnummer: MB-0000</div>
+      <div class="css-eta" id="css-eta">⏱ Abholung ca. 20 Min · SMS-Bestätigung folgt</div>
+      <div class="prog"><div class="prog-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ══════════════════════════════════════════════════════════════════
+   GÜVENLIK KATMANI — MyBistro Security Layer
+══════════════════════════════════════════════════════════════════ */
+
+/* 1. HTML ENJEKSİYON KORUMASI — XSS Prevention */
+function escHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;')
+    .replace(/\//g,'&#47;')
+    .replace(/`/g,'&#96;');
+}
+
+/* 2. GÜVENLİ DOM YAZICI — innerHTML'e asla kullanıcı girdisi gitmez */
+function safeText(el, text) {
+  if (!el) return;
+  el.textContent = (text === null || text === undefined) ? '' : String(text);
+}
+
+/* 3. SAYI SINIRLANDIRMA — fiyat/miktar manipülasyonuna karşı */
+function safePrice(val) {
+  const n = parseFloat(val);
+  if (!isFinite(n) || n < 0 || n > 999) return 0;
+  return Math.round(n * 100) / 100;
+}
+function safeQty(val) {
+  const n = parseInt(val, 10);
+  if (!isFinite(n) || n < 0 || n > 99) return 0;
+  return n;
+}
+
+/* 4. RATE LIMITER — sipariş spam / brute-force koruması
+   60 saniyede en fazla 5 sipariş denemesi                         */
+const _rateLimit = { max: 5, windowMs: 60000, log: [] };
+function rateLimitCheck() {
+  const now = Date.now();
+  _rateLimit.log = _rateLimit.log.filter(t => now - t < _rateLimit.windowMs);
+  if (_rateLimit.log.length >= _rateLimit.max) return false;
+  _rateLimit.log.push(now);
+  return true;
+}
+
+/* 5. INPUT SANITIZER — null byte, kontrol karakteri, uzunluk saldırısı */
+function sanitizeInput(val, maxLen) {
+  if (typeof val !== 'string') return '';
+  return val
+    .replace(/\x00/g, '')
+    .replace(/[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+    .trim()
+    .slice(0, maxLen || 300);
+}
+
+/* 6. OPTION WHITELIST — sadece MENU'daki değerler sepete girer
+   Dışarıdan enjekte edilmiş sahte opsiyonları engeller           */
+function sanitizeOptSelections(selections, itemGroups) {
+  const clean = {};
+  if (!Array.isArray(itemGroups)) return clean;
+  for (const gKey of itemGroups) {
+    const g = OPT_GROUPS[gKey];
+    if (!g) continue;
+    const sel = selections[gKey];
+    if (!sel) continue;
+    const validVals = new Set(g.choices.map(c => c.val));
+    if (g.type === 'radio') {
+      if (validVals.has(sel.val)) {
+        const orig = g.choices.find(c => c.val === sel.val);
+        if (orig) clean[gKey] = { val: orig.val, lbl: orig.lbl, pm: safePrice(orig.pm) };
+      }
+    } else {
+      const arr = Array.isArray(sel) ? sel : [];
+      clean[gKey] = arr
+        .filter(x => x && validVals.has(x.val))
+        .map(x => { const o = g.choices.find(c => c.val === x.val); return o ? { val: o.val, lbl: o.lbl, pm: safePrice(o.pm) } : null; })
+        .filter(Boolean);
+    }
+  }
+  return clean;
+}
+
+/* 7. REMOVED INGREDIENTS WHITELIST — sadece tanımlı malzemeler kaldırılabilir */
+function sanitizeRemoved(removed, itemIngr) {
+  if (!Array.isArray(removed) || !Array.isArray(itemIngr)) return [];
+  const allowed = new Set(itemIngr);
+  return removed.filter(r => typeof r === 'string' && r.length < 50 && allowed.has(r));
+}
+
+/* 8. FİYAT BÜTÜNLÜK KONTROLÜ — fiyat her zaman MENU'dan alınır, client'tan değil */
+function verifyPrice(itemId, cleanSelections, itemGroups) {
+  const item = findItem(itemId);
+  if (!item) return null;
+  let pm = 0;
+  if (Array.isArray(itemGroups)) {
+    for (const gKey of itemGroups) {
+      const g = OPT_GROUPS[gKey];
+      if (!g) continue;
+      const sel = cleanSelections[gKey];
+      if (!sel) continue;
+      if (g.type === 'radio') {
+        const orig = g.choices.find(c => c.val === sel.val);
+        if (orig) pm += safePrice(orig.pm);
+      } else if (Array.isArray(sel)) {
+        sel.forEach(x => { const o = g.choices.find(c => c.val === x.val); if (o) pm += safePrice(o.pm); });
+      }
+    }
+  }
+  return { price: safePrice(item.price), pm: safePrice(pm) };
+}
+
+/* 9. PROTOTYPE POLLUTİON KORUMASI — JSON.parse güvenli sarmalayıcısı */
+function safeParseJSON(str) {
+  try {
+    const obj = JSON.parse(str);
+    if (obj && typeof obj === 'object') {
+      const banned = ['__proto__', 'constructor', 'prototype'];
+      banned.forEach(k => { if (k in obj) delete obj[k]; });
+    }
+    return obj;
+  } catch(_) { return null; }
+}
+
+/* Güvenli deep clone — cart item'larını doğrulamak için kullanılır */
+function safeClone(obj) {
+  // safeParseJSON kullanarak prototype pollution içermeyen klon üretir
+  return safeParseJSON(JSON.stringify(obj));
+}
+
+/* 10. ID GÜVENLİĞİ — whitelist, findItem'ın sahte ID kabul etmesini engeller */
+const VALID_IDS = new Set();  // MENU yüklendikten sonra doldurulur (aşağıda)
+
+/* 11. CONSOLE — production'da log bırakılmaz ama kilitleme yapılmaz
+   (kilitleme bazı tarayıcılarda hataya yol açar)                   */
+
+/* ── REAL MENU DATA (from PDF) ───────────────────────────────────── */
+const MENU = {
+  Pizza: [
+    {id:1,  name:'Pizza Margherita',           price:16.90, desc:'Tomatensauce, Mozzarella'},
+    {id:2,  name:'Pizza Funghi',               price:18.90, desc:'Tomatensauce, Mozzarella, Champignons'},
+    {id:3,  name:'Pizza Cipolla',              price:17.90, desc:'Tomatensauce, Mozzarella, Zwiebeln, Knoblauch'},
+    {id:4,  name:'Pizza Fiorentina',           price:20.90, desc:'Tomatensauce, Mozzarella, Spinat, Zwiebeln, Knoblauch'},
+    {id:5,  name:'Pizza Prosciutto',           price:20.90, desc:'Tomatensauce, Mozzarella, Schinken'},
+    {id:6,  name:'Pizza Salami',               price:20.90, desc:'Tomatensauce, Mozzarella, scharfe Salami', spicy:true},
+    {id:7,  name:'Pizza Gorgonzola',           price:20.90, desc:'Tomatensauce, Mozzarella, Gorgonzola'},
+    {id:8,  name:'Pizza Prosciutto e Funghi',  price:21.90, desc:'Tomatensauce, Mozzarella, Schinken, Champignons'},
+    {id:9,  name:'Pizza Hawaii',               price:21.90, desc:'Tomatensauce, Mozzarella, Schinken, Ananas'},
+    {id:10, name:'Pizza Rustica',              price:21.90, desc:'Tomatensauce, Mozzarella, Salami, Gorgonzola, Zwiebeln'},
+    {id:11, name:'Pizza Vegetariana',          price:21.90, desc:'Tomatensauce, Mozzarella, saisonales Gemüse'},
+    {id:12, name:'Pizza Quattro Formaggi',     price:21.90, desc:'Mozzarella, Gorgonzola, Emmentaler, Parmesan'},
+    {id:13, name:'Pizza Quattro Stagioni',     price:21.90, desc:'Tomatensauce, Mozzarella, Schinken, Salami, Champignons, Peperoni'},
+    {id:14, name:'Pizza Madras',               price:22.90, desc:'Tomatensauce, Mozzarella, Pouletfleisch, Zwiebeln, Peperoni', spicy:true},
+    {id:15, name:'Pizza Kebab',                price:22.90, desc:'Tomatensauce, Mozzarella, Kebabfleisch, Zwiebeln'},
+    {id:16, name:'Pizza My Bistro',            price:23.90, desc:'Tomatensauce, Mozzarella, Salami, Schinken, Champignons, Spinat, Knoblauch', star:true},
+    {id:17, name:'Pizza Padrone',              price:23.90, desc:'Tomatensauce, Mozzarella, Kalbfleisch, Champignons, Zwiebeln'},
+    {id:18, name:'Pizza Tonno',                price:21.90, desc:'Tomatensauce, Mozzarella, Thunfisch, Zwiebeln'},
+    {id:19, name:'Pizza Gocci Corni',          price:25.90, desc:'Tomatensauce, Mozzarella, Salami, Schinken, Speck, Rohschinken'},
+    {id:20, name:'Pizza My Bistro II',         price:25.90, desc:'Tomatensauce, Mozzarella, Speck, Oliven, Peperoncini, Zwiebeln'},
+    {id:21, name:'Wunsch Pizza',               price:25.90, desc:'Tomatensauce, Mozzarella + 4 Zutaten nach Wahl', opts:true, optsNote:'Ihre 4 Zutaten im Anmerkungsfeld angeben'},
+  ],
+  Pasta: [
+    {id:22, name:'Alla Napoletana',            price:16.90, desc:'Tomatensauce',                                           opts:true, groups:['pasta_type']},
+    {id:23, name:'Al Burro',                   price:16.90, desc:'Butter',                                                 opts:true, groups:['pasta_type']},
+    {id:24, name:'Alla Panna',                 price:17.90, desc:'Rahmsauce',                                              opts:true, groups:['pasta_type']},
+    {id:25, name:'Aglio e Olio',               price:17.90, desc:'Olivenöl, Knoblauch, Peperoncini',                       opts:true, groups:['pasta_type'], spicy:true},
+    {id:26, name:'Alla Panna e Prosciutto',    price:18.90, desc:'Rahmsauce, Schinken',                                    opts:true, groups:['pasta_type']},
+    {id:27, name:'Al Gorgonzola',              price:18.90, desc:'Gorgonzola-Rahmsauce',                                   opts:true, groups:['pasta_type']},
+    {id:28, name:'Al Pesto',                   price:18.90, desc:'Pestosauce',                                             opts:true, groups:['pasta_type']},
+    {id:29, name:'Alla Carbonara',             price:20.90, desc:'Rahmsauce, Speck, Ei',                                   opts:true, groups:['pasta_type']},
+    {id:30, name:'Alla Bolognese',             price:20.90, desc:'Rindfleisch-Tomatensauce',                               opts:true, groups:['pasta_type']},
+    {id:31, name:'Alla My Bistro I',           price:21.90, desc:'Rahmsauce, Kalbfleisch, Champignons',                    opts:true, groups:['pasta_type'], star:true},
+    {id:32, name:'Alla My Bistro II',          price:22.90, desc:'Tomaten-Rahmsauce, Pouletfleisch, Spinat, Champignons',  opts:true, groups:['pasta_type'], star:true},
+  ],
+  'Kebab & Burger': [
+    {id:33, name:'Fladenbrot Kebab',           price:16.90, desc:'Kebabfleisch, Salat, Sauce',      opts:true, groups:['sauce_choice','extras'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:34, name:'Taschenbrot Kebab',          price:16.90, desc:'Kebabfleisch, Salat, Sauce',      opts:true, groups:['sauce_choice','extras'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:35, name:'Falafel im Brot',            price:15.90, desc:'Falafel, Salat, Sauce',           opts:true, groups:['sauce_choice'],          ingr:['Salat','Sauce'], vegan:true},
+    {id:36, name:'Lamm Pepito',                price:18.90, desc:'Lammfleisch, Salat, Sauce',       opts:true, groups:['sauce_choice','extras'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:37, name:'Poulet Pepito',              price:17.90, desc:'Pouletfleisch, Salat, Sauce',     opts:true, groups:['sauce_choice','extras'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:38, name:'Kebab Box',                  price:16.90, desc:'Kebabfleisch mit Pommes, Sauce',  opts:true, groups:['sauce_choice']},
+    {id:39, name:'Falafel Box',                price:15.90, desc:'Falafel mit Pommes, Sauce',       opts:true, groups:['sauce_choice'],          vegan:true},
+    {id:40, name:'Lamm Box',                   price:19.90, desc:'Lammgrill mit Reis oder Pommes',  opts:true, groups:['side_choice']},
+    {id:41, name:'Poulet Box',                 price:18.90, desc:'Pouletgrill mit Reis oder Pommes',opts:true, groups:['side_choice']},
+    {id:42, name:'Hamburger mit Käse',         price:15.90, desc:'Rindfleisch, Käse, Salat'},
+    {id:43, name:'Mini Burger mit Käse',       price:12.90, desc:'Rindfleisch, Käse'},
+    {id:44, name:'Chicken Burger mit Käse',    price:15.90, desc:'Pouletfleisch, Käse, Salat'},
+    {id:45, name:'Gyros Kebab',                price:17.90, desc:'Gyrosfleisch, Salat, Sauce',     opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:46, name:'Poulet Kebab',               price:17.90, desc:'Pouletfleisch, Salat, Sauce',    opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:47, name:'Pommes Klein',               price:7.90,  desc:'Pommes frites',                  vegan:true},
+    {id:48, name:'Pommes Gross',               price:9.90,  desc:'Pommes frites',                  vegan:true},
+  ],
+  Tellergerichte: [
+    {id:49, name:'Kebab Teller',               price:22.90, desc:'Kebabfleisch, Beilage nach Wahl',               opts:true, groups:['side_choice']},
+    {id:50, name:'Falafel Teller',             price:18.90, desc:'Falafel, Beilage nach Wahl',                    opts:true, groups:['side_choice'], vegan:true},
+    {id:51, name:'Pouletfilet Teller',         price:22.90, desc:'Pouletfilet vom Grill, Beilage nach Wahl',      opts:true, groups:['side_choice']},
+    {id:52, name:'Lammfilet Teller',           price:24.90, desc:'Lammfilet vom Grill, Beilage nach Wahl',        opts:true, groups:['side_choice']},
+    {id:53, name:'Pouletflügel Teller',        price:20.90, desc:'Pouletflügel, Beilage nach Wahl',               opts:true, groups:['side_choice']},
+    {id:54, name:'Poulet Geschnetzeltes',      price:22.90, desc:'Pouletgeschnetzeltes mit Reis oder Pommes',     opts:true, groups:['side_choice']},
+    {id:55, name:'Lamm Geschnetzeltes',        price:25.90, desc:'Lammgeschnetzeltes mit Reis oder Pommes',       opts:true, groups:['side_choice']},
+    {id:56, name:'Chicken-Nuggets-Teller',     price:18.90, desc:'Chicken Nuggets, Beilage nach Wahl',            opts:true, groups:['side_choice']},
+  ],
+  Vegan: [
+    {id:57, name:'Planted Fladen',             price:16.90, desc:'Planted Fleisch, Salat, Sauce',       opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce'], vegan:true},
+    {id:58, name:'Planted Taschenbrot',        price:16.90, desc:'Planted Fleisch, Salat, Sauce',       opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce'], vegan:true},
+    {id:59, name:'Vegan Box',                  price:17.90, desc:'Planted Fleisch mit Pommes oder Reis', opts:true, groups:['side_choice'],                         vegan:true},
+    {id:60, name:'Planted Gyros',              price:17.90, desc:'Planted Gyros mit Beilage',            opts:true, groups:['side_choice','sauce_choice'],           vegan:true},
+  ],
+  Tacos: [
+    {id:61, name:'Tacos Mini',                 price:19.90, desc:'Kebabfleisch, Salat, Sauce',  opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce','Zwiebeln']},
+    {id:62, name:'Tacos Poulet',               price:20.90, desc:'Pouletfleisch, Salat, Sauce', opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce']},
+    {id:63, name:'Tacos Kebab',                price:21.90, desc:'Kebabfleisch, Salat, Sauce',  opts:true, groups:['sauce_choice'], ingr:['Salat','Sauce','Zwiebeln']},
+  ],
+  Salat: [
+    {id:64, name:'Grüner Salat',               price:8.90,  desc:'Frischer grüner Salat',             vegan:true},
+    {id:65, name:'Gemischter Salat',           price:12.90, desc:'Gemischter Salat',                  vegan:true},
+    {id:66, name:'Griechischer Salat',         price:14.90, desc:'Griechischer Salat'},
+    {id:67, name:'Tomaten-Mozzarella-Salat',   price:15.90, desc:'Tomaten, Mozzarella'},
+  ],
+  Dessert: [
+    {id:68, name:'Baklava (2 Stück)',          price:5.90,  desc:'Traditionelles Baklava'},
+    {id:69, name:'Tiramisu',                   price:9.90,  desc:'Hausgemacht', star:true},
+  ],
+  Getränke: [
+    {id:70, name:'Softdrinks 5dl',    price:5.00,  desc:'Coca-Cola, Fanta, Sprite, Fuse Tea, Rivella Rot oder Blau, Red Bull, Shorley, Valser', vegan:true, opts:true, groups:['soft5dl']},
+    {id:71, name:'Softdrinks 3dl',    price:4.50,  desc:'Coca-Cola, Coca-Cola Zero, Fuse Tea Lemon oder Peach, Uludağ Gazoz, Uludağ Orange',     vegan:true, opts:true, groups:['soft3dl']},
+    {id:72, name:'Bier Dose 5dl',     price:5.50,  desc:'Feldschlösschen, Quöllfrisch, Heineken', opts:true, groups:['bier5dl']},
+    {id:73, name:'Corona 3dl',        price:6.00,  desc:'Corona Bier'},
+    {id:74, name:'Smirnoff Ice 2.5dl',price:6.00,  desc:'Vodka Mix'},
+    {id:75, name:'Merlot',            price:12.90, desc:'Rotwein'},
+    {id:76, name:'Montepulciano',     price:14.90, desc:'Rotwein'},
+    {id:77, name:'Chianti',           price:15.90, desc:'Rotwein'},
+    {id:78, name:'Chardonnay',        price:16.90, desc:'Weisswein'},
+    {id:79, name:'Féchy',             price:16.90, desc:'Weisswein'},
+  ],
+};
+
+/* GÜVENLIK: Geçerli ID'leri bir kere hesapla — whitelist              */
+Object.values(MENU).flat().forEach(item => {
+  VALID_IDS.add(item.id);
+});
+/* MENU referansını koru — dışarıdan değiştirilemesin (shallow freeze sadece array'leri kilitler, item'ları değil) */
+Object.keys(MENU).forEach(cat => Object.freeze(MENU[cat]));
+
+const CAT_CFG = {
+  Pizza:           {emoji:'🍕'},
+  Pasta:           {emoji:'🍝'},
+  'Kebab & Burger':{emoji:'🌯'},
+  Tellergerichte:  {emoji:'🍽️'},
+  Vegan:           {emoji:'🌿'},
+  Tacos:           {emoji:'🌮'},
+  Salat:           {emoji:'🥗'},
+  Dessert:         {emoji:'🍰'},
+  Getränke:        {emoji:'🥤'},
+};
+
+/* Option groups */
+const OPT_GROUPS = {
+  side_choice:  {label:'Beilage wählen *', type:'radio', required:true,
+    choices:[{val:'fries',lbl:'🍟 Pommes frites',pm:0},{val:'rice',lbl:'🍚 Reis',pm:0}]},
+  sauce_choice: {label:'Sauce wählen', type:'radio', required:false,
+    choices:[{val:'garlic',lbl:'Knoblauchsauce',pm:0},{val:'spicy',lbl:'Scharfe Sauce',pm:0},{val:'yogurt',lbl:'Joghurtsauce',pm:0},{val:'ketchup',lbl:'Ketchup',pm:0}]},
+  pasta_type:   {label:'Pasta wählen *', type:'radio', required:true,
+    choices:[{val:'spaghetti',lbl:'🍝 Spaghetti',pm:0},{val:'penne',lbl:'Penne',pm:0}]},
+  extras:       {label:'Extras', type:'checkbox', required:false,
+    choices:[{val:'extra_cheese',lbl:'Extra Käse',pm:1.50},{val:'extra_sauce',lbl:'Extra Sauce',pm:0.50},{val:'extra_spicy',lbl:'Extra Scharf',pm:0},{val:'extra_salat',lbl:'Extra Salat',pm:0}]},
+  soft5dl:      {label:'Sorte wählen *', type:'radio', required:true,
+    choices:[
+      {val:'cola',        lbl:'Coca-Cola',        pm:0},
+      {val:'fanta',       lbl:'Fanta',            pm:0},
+      {val:'sprite',      lbl:'Sprite',           pm:0},
+      {val:'fuse',        lbl:'Fuse Tea',         pm:0},
+      {val:'rivella_rot', lbl:'Rivella Rot',      pm:0},
+      {val:'rivella_blau',lbl:'Rivella Blau',     pm:0},
+      {val:'redbull',     lbl:'Red Bull',         pm:0},
+      {val:'shorley',     lbl:'Shorley',          pm:0},
+      {val:'valser_still',lbl:'Valser (still)',   pm:0},
+      {val:'valser_mit',  lbl:'Valser (sprudelnd)',pm:0},
+    ]},
+  soft3dl:      {label:'Sorte wählen *', type:'radio', required:true,
+    choices:[
+      {val:'cola',        lbl:'Coca-Cola',         pm:0},
+      {val:'cola_zero',   lbl:'Coca-Cola Zero',    pm:0},
+      {val:'fuse_lemon',  lbl:'Fuse Tea Lemon',    pm:0},
+      {val:'fuse_peach',  lbl:'Fuse Tea Peach',    pm:0},
+      {val:'uludag_g',    lbl:'Uludağ Gazoz',      pm:0},
+      {val:'uludag_o',    lbl:'Uludağ Orange',     pm:0},
+    ]},
+  bier5dl:      {label:'Marke wählen *', type:'radio', required:true,
+    choices:[{val:'feldsch',lbl:'Feldschlösschen',pm:0},{val:'quoell',lbl:'Quöllfrisch',pm:0},{val:'heineken',lbl:'Heineken',pm:0}]},
+};
+
+/* ── STATE ─────────────────────────────────────────────────────── */
+let cart = [];           // [{id, name, price, optsPm, optsLabels, removed, qty}]
+let activeCat = 'Pizza';
+let orderType = 'pickup';
+let payMethod = 'cash';
+let restaurantOpen = true;
+let orderCounter = 2420;
+let storeDeliveryFee = 5.00;
+let storeMinOrder = 25.00;
+let activeItemIds = null;
+
+/* Current opts modal state */
+let optsItem = null;
+let optsSelections = {};
+let optsRemoved = [];
+let optsWunschNote = ''; // Bug 6: Wunsch Pizza malzeme notu
+
+/* ── INIT ──────────────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', () => {
+  buildCatTabs();
+  renderItems();        // Bug 1: önce DOM'a ekle
+  updateCartUI();
+  checkOpenStatus();    // Bug 1: sonra butonları disable et
+  setInterval(checkOpenStatus, 60000);
+});
+
+/* ÇALIŞMA SAATİ KONTROLÜ — GitHub Pages: her zaman açık göster */
+function checkOpenStatus() {
+  applyOpenStatus(true, 'Mo-Fr 10:30-22:00 · Sa 11:00-22:00 · So 11:00-21:30', '');
+}
+
+function applyOpenStatus(isOpen, label, nextOpen) {
+  restaurantOpen = isOpen;
+
+  const box       = document.getElementById('status-box');
+  const closedBar = document.getElementById('closed-bar');
+
+  if (box) {
+    box.className = 'status-box ' + (isOpen ? 'open' : 'closed');
+    const dot   = box.querySelector('.status-dot');
+    const title = box.querySelector('.status-title');
+    const sub   = box.querySelector('.status-sub');
+    const eta   = box.querySelector('.status-eta');
+    if (dot)   dot.textContent   = isOpen ? '🟢' : '🔴';
+    if (title) title.textContent = isOpen ? 'Geöffnet' : 'Geschlossen';
+    if (sub)   sub.textContent   = label;
+    if (eta)   eta.textContent   = isOpen ? '⏱ Abholung ~20 Min' : '';
+  }
+  if (closedBar) {
+    closedBar.textContent = isOpen ? '' : '🔴 Aktuell geschlossen · Öffnet ' + nextOpen;
+    closedBar.style.display = isOpen ? 'none' : 'block';
+  }
+
+  // Butonları disable/enable et
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.disabled = !isOpen;
+  });
+}
+
+/* ── CATEGORY TABS ─────────────────────────────────────────────── */
+function buildCatTabs() {
+  const container = document.getElementById('cat-tabs');
+  container.innerHTML = '';
+  Object.keys(MENU).forEach(cat => {
+    const catItems = MENU[cat] || [];
+    const visibleItems = activeItemIds
+      ? catItems.filter(i => activeItemIds.includes(i.id))
+      : catItems;
+    if (visibleItems.length === 0) return;
+    const btn = document.createElement('button');
+    btn.className = 'cat-tab' + (cat === activeCat ? ' active' : '');
+    btn.setAttribute('aria-pressed', String(cat === activeCat));
+    btn.textContent = (CAT_CFG[cat]?.emoji || '') + ' ' + cat;
+    btn.onclick = () => {
+      activeCat = cat;
+      buildCatTabs();
+      renderItems();
+    };
+    container.appendChild(btn);
+  });
+  // Update category header
+  const allCatItems = MENU[activeCat] || [];
+  const visibleCount = activeItemIds
+    ? allCatItems.filter(i => activeItemIds.includes(i.id)).length
+    : allCatItems.length;
+  safeText(document.getElementById('ch-emoji'), CAT_CFG[activeCat]?.emoji || '');
+  safeText(document.getElementById('ch-name'), activeCat);
+  safeText(document.getElementById('ch-count'), visibleCount + ' Artikel');
+}
+
+/* ── RENDER ITEMS (horizontal scroll) ─────────────────────────── */
+function renderItems() {
+  const scroll = document.getElementById('items-scroll');
+  const allItems = MENU[activeCat] || [];
+  const items = activeItemIds
+    ? allItems.filter(i => activeItemIds.includes(i.id))
+    : allItems;
+  scroll.innerHTML = '';
+
+  if (items.length === 0) {
+    const empty = document.createElement('p');
+    empty.style.cssText = 'padding:40px;color:#aaa;font-weight:700';
+    empty.textContent = 'Keine Artikel in dieser Kategorie.';
+    scroll.appendChild(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    const inCart = cart.some(c => c.id === item.id);
+    const qty = cart.filter(c => c.id === item.id).reduce((s, c) => s + c.qty, 0);
+
+    const card = document.createElement('article');
+    card.className = 'item-card' + (inCart ? ' in-cart' : '');
+    card.setAttribute('role', 'listitem');
+    card.id = 'ic-' + item.id;
+
+    // Tags
+    const tags = [];
+    if (item.vegan) tags.push('<span class="tag tag-vegan">VEGAN</span>');
+    if (item.spicy) tags.push('<span class="tag tag-spicy">SCHARF</span>');
+    if (item.star)  tags.push('<span class="tag tag-star">⭐ SIGNATURE</span>');
+    if (item.opts && !item.vegan) tags.push('<span class="tag tag-opts">OPTIONEN</span>');
+
+    // Add button content
+    const btnIcon = item.opts ? '☰' : (inCart ? '✓' : '+');
+    const qtyDot = (inCart && qty > 0)
+      ? '<span class="qty-dot">' + qty + '</span>'
+      : '';
+    const btnDisabled = (!restaurantOpen) ? ' disabled' : '';
+
+    card.innerHTML =
+      '<div class="item-top">' +
+        '<div class="item-name">' + escHtml(item.name) + '</div>' +
+        '<div class="item-desc">' + escHtml(item.desc) + '</div>' +
+        (tags.length > 0 ? '<div class="item-tags">' + tags.join('') + '</div>' : '') +
+      '</div>' +
+      '<div class="item-bottom">' +
+        '<span class="price-chip">CHF ' + item.price.toFixed(2) + '</span>' +
+        '<button class="add-btn' + (inCart ? ' in-cart' : '') + '"' +
+          ' aria-label="' + escHtml(item.name) + ' hinzufügen"' +
+          btnDisabled + ' data-id="' + item.id + '">' +
+          btnIcon + qtyDot +
+        '</button>' +
+      '</div>';
+
+    // Click handler on button
+    const addBtn = card.querySelector('.add-btn');
+    addBtn.addEventListener('click', () => handleAdd(item.id));
+
+    scroll.appendChild(card);
+  });
+}
+
+/* ── HANDLE ADD ────────────────────────────────────────────────── */
+function handleAdd(id) {
+  if (!restaurantOpen) return;
+  const item = findItem(id);
+  if (!item) return;
+
+  if (item.opts) {
+    openOpts(item);
+  } else {
+    addToCart(item, {}, [], 0);
+  }
+}
+
+function addToCart(item, selections, removed, optsPm) {
+  // GÜVENLIK: item MENU'dan gelmeli, dışarıdan değil
+  const verified = verifyPrice(item.id, selections, item.groups || []);
+  if (!verified) return; // geçersiz item
+
+  // GÜVENLIK: option seçimlerini whitelist ile temizle
+  const cleanSelections = sanitizeOptSelections(selections, item.groups || []);
+
+  // GÜVENLIK: kaldırılan malzemeleri whitelist ile doğrula
+  const cleanRemoved = sanitizeRemoved(removed, item.ingr || []);
+
+  // GÜVENLIK: fiyat manipülasyonunu engelle — her zaman MENU fiyatı kullanılır
+  const verifiedPm = verified.pm;
+
+  // Okunabilir etiketler — ham (unescaped) sakla, render sırasında escape edilir
+  const labels = [];
+  Object.values(cleanSelections).forEach(v => {
+    if (!v) return;
+    if (Array.isArray(v)) v.forEach(x => x && labels.push(x.lbl));   // raw
+    else labels.push(v.lbl);                                           // raw
+  });
+  if (cleanRemoved.length > 0) cleanRemoved.forEach(r => labels.push('ohne ' + r)); // raw
+  // Wunsch Pizza notu — ham sakla
+  if (optsWunschNote && optsWunschNote.trim()) labels.push('Zutaten: ' + optsWunschNote.trim());
+
+  if (item.opts) {
+    cart.push({
+      id: item.id,
+      name: item.name,          // MENU'dan gelir, güvenli
+      price: verified.price,   // MENU fiyatı — client manipüle edemez
+      optsPm: verifiedPm,
+      optsLabels: labels,
+      removed: cleanRemoved,
+      qty: 1
+    });
+  } else {
+    const existing = cart.find(c => c.id === item.id);
+    if (existing) {
+      existing.qty = safeQty(existing.qty + 1);
+    } else {
+      cart.push({
+        id: item.id,
+        name: item.name,
+        price: verified.price,
+        optsPm: 0,
+        optsLabels: [],
+        removed: [],
+        qty: 1
+      });
+    }
+  }
+
+  updateCartUI();
+  renderItems();
+  showToast('✅ ' + item.name + ' hinzugefügt');
+}
+
+/* ── CART OPERATIONS ───────────────────────────────────────────── */
+function changeQty(cartIdx, delta) {
+  if (!Number.isInteger(cartIdx) || cartIdx < 0 || cartIdx >= cart.length) return;
+  const newQty = cart[cartIdx].qty + delta;
+  if (newQty <= 0) {
+    cart.splice(cartIdx, 1);
+  } else {
+    cart[cartIdx].qty = Math.min(safeQty(newQty), 99); // Bug 9: üst sınır 99
+  }
+  updateCartUI();
+  renderItems();
+}
+
+function clearCart() {
+  cart = [];
+  updateCartUI();
+  renderItems();
+  // Checkout'u sadece FORM ekranı açıkken kapat, success ekranı açıkken KAPATMA
+  // (submitOrder success flow'da clearCart çağrılıyor — success ekranı görünmeli)
+  const modal   = document.getElementById('co-modal');
+  const success = document.getElementById('co-success');
+  const isSuccessVisible = success && success.style.display === 'block';
+  if (modal.classList.contains('show') && !isSuccessVisible) {
+    closeCheckout();
+  }
+}
+
+function cartTotal() {
+  return cart.reduce((s, i) => s + (i.price + i.optsPm) * i.qty, 0);
+}
+function cartCount() {
+  return cart.reduce((s, i) => s + i.qty, 0);
+}
+
+/* ── CART UI ───────────────────────────────────────────────────── */
+function updateCartUI() {
+  const count = cartCount();
+  const total = cartTotal();
+
+  // Navbar badge
+  const badge = document.getElementById('cart-badge');
+  badge.textContent = String(count);
+  badge.style.display = count > 0 ? 'flex' : 'none';
+
+  // Drawer badge
+  const dbadge = document.getElementById('drawer-badge');
+  dbadge.textContent = String(count);
+  dbadge.style.display = count > 0 ? 'inline' : 'none';
+
+  // Total
+  safeText(document.getElementById('cart-total-display'), 'CHF ' + total.toFixed(2));
+  document.getElementById('drawer-foot').style.display = count > 0 ? 'block' : 'none';
+
+  // Rows
+  const rows = document.getElementById('cart-rows');
+  rows.innerHTML = '';
+
+  if (cart.length === 0) {
+    rows.innerHTML =
+      '<div class="cart-empty-state">' +
+        '<div class="ces-icon">🛒</div>' +
+        '<div class="ces-title">Warenkorb leer</div>' +
+        '<div class="ces-sub">Noch keine Artikel hinzugefügt</div>' +
+      '</div>';
+  } else {
+    cart.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+      row.setAttribute('role', 'listitem');
+      const unitTotal = (item.price + item.optsPm) * item.qty;
+      const optsText = item.optsLabels.length > 0
+        ? item.optsLabels.join(' · ')
+        : '';
+
+      row.innerHTML =
+        '<div class="cr-info">' +
+          '<div class="cr-name">' + escHtml(item.name) + '</div>' +
+          (optsText ? '<div class="cr-opts">' + escHtml(optsText) + '</div>' : '') +
+          '<div class="cr-price">CHF ' + item.price.toFixed(2) +
+            (item.optsPm > 0 ? ' +' + item.optsPm.toFixed(2) : '') + '</div>' +
+        '</div>' +
+        '<div class="qty-ctrl">' +
+          '<button class="qc-btn" aria-label="Weniger" data-idx="' + idx + '" data-d="-1">−</button>' +
+          '<span class="qc-num">' + item.qty + '</span>' +
+          '<button class="qc-btn" aria-label="Mehr" data-idx="' + idx + '" data-d="1">+</button>' +
+        '</div>' +
+        '<span class="cr-sub">CHF ' + unitTotal.toFixed(2) + '</span>';
+
+      // Bind qty buttons
+      row.querySelectorAll('.qc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt(btn.dataset.idx, 10);
+          const d = parseInt(btn.dataset.d, 10);
+          changeQty(i, d);
+        });
+      });
+
+      rows.appendChild(row);
+    });
+  }
+
+  // Update checkout summary if open
+  if (document.getElementById('co-modal').classList.contains('show')) {
+    renderCoSummary();
+  }
+}
+
+/* ── CART DRAWER ───────────────────────────────────────────────── */
+function openCart() {
+  document.getElementById('cart-drawer').classList.add('show');
+  document.getElementById('cart-drawer').setAttribute('aria-hidden', 'false');
+  document.getElementById('overlay').classList.add('show');
+}
+function closeCart() {
+  document.getElementById('cart-drawer').classList.remove('show');
+  document.getElementById('cart-drawer').setAttribute('aria-hidden', 'true');
+  document.getElementById('overlay').classList.remove('show');
+}
+function closeAllModals() {
+  closeCart();
+  closeOpts();
+  // Bug 3: checkout overlay tıklamasıyla kapatılmıyor — müşteri form verisi kaybetmez
+  // checkout'un kendi ✕ butonu ve mbg'si ayrıca yönetiliyor
+}
+
+/* ── OPTIONS MODAL ─────────────────────────────────────────────── */
+function openOpts(item) {
+  optsItem = item;
+  optsSelections = {};
+  optsRemoved = [];
+  optsWunschNote = ''; // Bug 6: reset
+  safeText(document.getElementById('opts-item-name'), item.name);
+  buildOptsBody();
+  document.getElementById('opts-modal').classList.add('show');
+}
+function closeOpts() {
+  document.getElementById('opts-modal').classList.remove('show');
+  optsItem = null;
+}
+
+function buildOptsBody() {
+  const item = optsItem;
+  if (!item) return;
+  const body = document.getElementById('opts-body');
+  const box  = document.getElementById('opts-modal')?.querySelector('.opts-box');
+  const scrollBefore = box ? box.scrollTop : 0; // Bug 4: scroll pozisyonunu kaydet
+  body.innerHTML = '';
+
+  // ── Option groups ──
+  const groups = item.groups || [];
+  groups.forEach(gKey => {
+    const g = OPT_GROUPS[gKey];
+    if (!g) return;
+
+    const section = document.createElement('div');
+    const titleEl = document.createElement('div');
+    titleEl.className = 'og-title';
+    safeText(titleEl, g.label);
+    section.appendChild(titleEl);
+
+    g.choices.forEach(c => {
+      const isRadio = g.type === 'radio';
+      const isSel = isRadio
+        ? (optsSelections[gKey]?.val === c.val)
+        : (optsSelections[gKey] || []).some(x => x.val === c.val);
+
+      const choiceEl = document.createElement('div');
+      choiceEl.className = 'og-choice' + (isSel ? ' sel' : '');
+      choiceEl.setAttribute('role', isRadio ? 'radio' : 'checkbox');
+      choiceEl.setAttribute('aria-checked', String(isSel));
+      choiceEl.setAttribute('tabindex', '0');
+
+      const indicator = document.createElement('div');
+      indicator.className = 'og-indicator ' + (isRadio ? 'radio' : 'chk') + (isSel ? ' checked' : '');
+      if (!isRadio && isSel) indicator.textContent = '✓';
+
+      const labelEl = document.createElement('span');
+      labelEl.className = 'og-choice-label';
+      safeText(labelEl, c.lbl);
+
+      choiceEl.appendChild(indicator);
+      choiceEl.appendChild(labelEl);
+
+      if (c.pm > 0) {
+        const pmEl = document.createElement('span');
+        pmEl.className = 'og-pm';
+        pmEl.textContent = '+CHF ' + c.pm.toFixed(2);
+        choiceEl.appendChild(pmEl);
+      }
+
+      const handler = () => toggleOpt(gKey, c, g.type);
+      choiceEl.addEventListener('click', handler);
+      choiceEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
+
+      section.appendChild(choiceEl);
+    });
+    body.appendChild(section);
+  });
+
+  // ── Removable ingredients ──
+  const ingr = item.ingr || [];
+  if (ingr.length > 0) {
+    const section = document.createElement('div');
+    const titleEl = document.createElement('div');
+    titleEl.className = 'og-title';
+    titleEl.textContent = 'Zutaten entfernen';
+    section.appendChild(titleEl);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ingr-wrap';
+
+    ingr.forEach(i => {
+      const tag = document.createElement('span');
+      const isRemoved = optsRemoved.includes(i);
+      tag.className = 'ingr-tag' + (isRemoved ? ' removed' : '');
+      tag.setAttribute('role', 'checkbox');
+      tag.setAttribute('aria-checked', String(isRemoved));
+      tag.setAttribute('tabindex', '0');
+      tag.textContent = (isRemoved ? '✕ ' : '') + i;
+
+      const handler = () => toggleIngr(i);
+      tag.addEventListener('click', handler);
+      tag.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(); } });
+
+      wrap.appendChild(tag);
+    });
+    section.appendChild(wrap);
+    body.appendChild(section);
+  }
+
+  // ── Special note + textarea (Wunsch Pizza vb.) ──
+  if (item.optsNote) {
+    const note = document.createElement('div');
+    note.style.cssText = 'background:#FFF8DC;border:2px solid var(--gold);border-radius:11px;padding:11px 13px;font-size:12px;font-weight:700;color:#92400e';
+    note.textContent = 'ℹ️ ' + item.optsNote;
+    body.appendChild(note);
+
+    // Bug 6: textarea direkt modal içinde
+    const taWrap = document.createElement('div');
+    const taLabel = document.createElement('label');
+    taLabel.style.cssText = 'display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:#777;margin-bottom:5px';
+    taLabel.textContent = 'Ihre 4 Zutaten *';
+    taLabel.setAttribute('for', 'opts-wunsch-note');
+    const ta = document.createElement('textarea');
+    ta.id = 'opts-wunsch-note';
+    ta.className = 'field';
+    ta.rows = 3;
+    ta.maxLength = 200;
+    ta.placeholder = 'z.B. Speck, Paprika, Oliven, Zwiebeln';
+    ta.style.resize = 'none';
+    ta.value = optsWunschNote || '';
+    ta.addEventListener('input', () => { optsWunschNote = sanitizeInput(ta.value, 200); });
+    taWrap.appendChild(taLabel);
+    taWrap.appendChild(ta);
+    body.appendChild(taWrap);
+  }
+
+  // ── Price preview ──
+  const pm = calcOptsPm();
+  const preview = document.createElement('div');
+  preview.className = 'opts-price-preview';
+
+  let previewHTML =
+    '<div class="opp-row"><span class="opp-name">' + escHtml(item.name) + '</span>' +
+    '<span class="opp-price">CHF ' + item.price.toFixed(2) + '</span></div>';
+
+  if (pm > 0) {
+    previewHTML +=
+      '<div class="opp-row"><span class="opp-name">Extras</span>' +
+      '<span class="opp-price">+CHF ' + pm.toFixed(2) + '</span></div>';
+  }
+  previewHTML +=
+    '<div class="opp-total"><span class="opp-total-lbl">Total</span>' +
+    '<span class="opp-total-price">CHF ' + (item.price + pm).toFixed(2) + '</span></div>';
+
+  preview.innerHTML = previewHTML;
+  body.appendChild(preview);
+
+  // ── Confirm button ──
+  const confirmBtn = document.createElement('button');
+  confirmBtn.className = 'btn btn-red';
+  confirmBtn.style.width = '100%';
+  confirmBtn.textContent = 'In den Warenkorb →';
+  confirmBtn.addEventListener('click', confirmOpts);
+  body.appendChild(confirmBtn);
+
+  // Bug 4: scroll pozisyonunu geri yükle (seçim yapılınca başa dönmesin)
+  if (box && scrollBefore > 0) requestAnimationFrame(() => { box.scrollTop = scrollBefore; });
+}
+
+function calcOptsPm() {
+  let pm = 0;
+  Object.values(optsSelections).forEach(v => {
+    if (!v) return;
+    if (Array.isArray(v)) v.forEach(x => { if (x && x.pm) pm += x.pm; });
+    else if (v.pm) pm += v.pm;
+  });
+  return pm;
+}
+
+function toggleOpt(gKey, choice, type) {
+  if (type === 'radio') {
+    optsSelections[gKey] = {val: choice.val, lbl: choice.lbl, pm: choice.pm || 0};
+  } else {
+    if (!optsSelections[gKey]) optsSelections[gKey] = [];
+    const idx = optsSelections[gKey].findIndex(x => x.val === choice.val);
+    if (idx >= 0) optsSelections[gKey].splice(idx, 1);
+    else optsSelections[gKey].push({val: choice.val, lbl: choice.lbl, pm: choice.pm || 0});
+  }
+  buildOptsBody();
+}
+
+function toggleIngr(name) {
+  const idx = optsRemoved.indexOf(name);
+  if (idx >= 0) optsRemoved.splice(idx, 1);
+  else optsRemoved.push(name);
+  buildOptsBody();
+}
+
+function confirmOpts() {
+  if (!optsItem) return;
+  const safeItem = findItem(optsItem.id);
+  if (!safeItem) { closeOpts(); return; }
+
+  const groups = safeItem.groups || [];
+  for (const gKey of groups) {
+    const g = OPT_GROUPS[gKey];
+    if (!g) continue;
+    if (g.required && g.type === 'radio' && !optsSelections[gKey]) {
+      showToast('⚠️ Bitte ' + escHtml(g.label.replace(' *','')) + ' wählen');
+      return;
+    }
+  }
+
+  // Bug 1: Wunsch Pizza — malzeme notu zorunlu
+  if (safeItem.optsNote && (!optsWunschNote || !optsWunschNote.trim())) {
+    showToast('⚠️ Bitte Ihre 4 Zutaten angeben');
+    const ta = document.getElementById('opts-wunsch-note');
+    if (ta) { ta.focus(); ta.style.borderColor = 'var(--red)'; }
+    return;
+  }
+
+  addToCart(safeItem, optsSelections, optsRemoved, 0);
+  closeOpts();
+}
+
+/* ── CHECKOUT ──────────────────────────────────────────────────── */
+function openCheckout() {
+  if (cart.length === 0) { showToast('⚠️ Warenkorb ist leer'); return; }
+  closeCart();
+  document.getElementById('co-form').style.display = 'flex';
+  document.getElementById('co-success').style.display = 'none';
+  safeText(document.getElementById('co-title'), 'Bestellung aufgeben');
+  clearFormErrors();
+  // Bug 3: form durumunu sıfırla — önceki oturumdan kalan seçim kalmasın
+  setOrderType(orderType);
+  setPayment(payMethod);
+  renderCoSummary();
+  document.getElementById('co-modal').classList.add('show');
+}
+function closeCheckout() {
+  document.getElementById('co-modal').classList.remove('show');
+}
+
+function setOrderType(type) {
+  orderType = type;
+  document.getElementById('tog-pickup').classList.toggle('active', type === 'pickup');
+  document.getElementById('tog-delivery').classList.toggle('active', type === 'delivery');
+  const df = document.getElementById('deliv-fields');
+  df.style.display = type === 'delivery' ? 'flex' : 'none';
+
+  const banner = document.getElementById('co-banner');
+  if (type === 'pickup') {
+    banner.className = 'info-banner pickup';
+    banner.innerHTML =
+      '<div class="ib-icon">🏃</div>' +
+      '<div><div class="ib-title">Abholung · ca. 20 Min</div>' +
+      '<div class="ib-sub">Usterstrasse 89, 8620 Wetzikon</div></div>';
+  } else {
+    banner.className = 'info-banner delivery';
+    banner.innerHTML =
+      '<div class="ib-icon">🛵</div>' +
+      '<div><div class="ib-title">Lieferung · ca. 40 Min</div>' +
+      '<div class="ib-sub">' + (storeDeliveryFee > 0 ? 'Liefergebühr: CHF ' + storeDeliveryFee.toFixed(2) : 'Kostenlose Lieferung') + ' · Mindestbestellung: CHF ' + storeMinOrder.toFixed(2) + '</div></div>';
+  }
+
+  // Buton metnini güncelle
+  const btn = document.getElementById('submit-btn');
+  if (btn) {
+    if (payMethod === 'card') {
+      btn.textContent = 'Jetzt bestellen (Karte) 💳';
+    } else {
+      btn.textContent = type === 'delivery' ? 'Lieferung bestellen 🛵' : 'Jetzt bestellen 🍕';
+    }
+  }
+
+  // Lieferung seçilince hemen minimum sipariş uyarısı göster
+  clearErr('general');
+  if (type === 'delivery' && cartTotal() < storeMinOrder) {
+    setErr('general', 'Mindestbestellwert für Lieferung: CHF ' + storeMinOrder.toFixed(2) + ' · Aktuell: CHF ' + cartTotal().toFixed(2));
+  }
+
+  renderCoSummary();
+}
+
+function setPayment(type) {
+  payMethod = type;
+  document.getElementById('tog-cash').classList.toggle('active', type === 'cash');
+  document.getElementById('tog-card').classList.toggle('active', type === 'card');
+  const btn = document.getElementById('submit-btn');
+  if (type === 'card') {
+    btn.textContent = 'Jetzt bestellen (Karte) 💳';
+  } else if (orderType === 'delivery') {
+    btn.textContent = 'Lieferung bestellen 🛵';
+  } else {
+    btn.textContent = 'Jetzt bestellen 🍕';
+  }
+}
+
+function renderCoSummary() {
+  const delivFee = orderType === 'delivery' ? storeDeliveryFee : 0;
+  const subtotal = cartTotal();
+  const grand = subtotal + delivFee;
+
+  let html = cart.map(item => {
+    const lineTotal = (item.price + item.optsPm) * item.qty;
+    let h = '<div class="cos-row">' +
+      '<span class="cos-name">' + item.qty + '× ' + escHtml(item.name);
+    if (item.optsLabels.length > 0) {
+      h += ' <span style="font-weight:600;font-size:10px;color:rgba(255,255,255,.5)">(' + escHtml(item.optsLabels.join(', ')) + ')</span>';
+    }
+    h += '</span><span class="cos-price">CHF ' + lineTotal.toFixed(2) + '</span></div>';
+    return h;
+  }).join('');
+
+  if (orderType === 'delivery') {
+    if (delivFee > 0) {
+      html += '<div class="cos-row"><span class="cos-name" style="color:rgba(255,255,255,.5)">🛵 Liefergebühr</span>' +
+        '<span class="cos-price">CHF ' + delivFee.toFixed(2) + '</span></div>';
+    } else {
+      html += '<div class="cos-row"><span class="cos-name" style="color:rgba(255,255,255,.5)">🛵 Kostenlose Lieferung</span>' +
+        '<span class="cos-price" style="color:#4CAF50">Gratis</span></div>';
+    }
+  }
+
+  document.getElementById('co-items-list').innerHTML = html;
+  safeText(document.getElementById('co-grand-total'), 'CHF ' + grand.toFixed(2));
+
+  // Bug 6: minimum sipariş uyarısını dinamik güncelle
+  const errEl = document.getElementById('e-general');
+  const isMinErr = errEl && errEl.textContent.includes('Mindestbestellwert');
+  if (orderType === 'delivery') {
+    if (subtotal < storeMinOrder) {
+      setErr('general', 'Mindestbestellwert für Lieferung: CHF ' + storeMinOrder.toFixed(2) + ' · Aktuell: CHF ' + subtotal.toFixed(2));
+    } else if (isMinErr) {
+      clearErr('general');
+    }
+  }
+}
+
+/* ── FORM VALIDATION ───────────────────────────────────────────── */
+function validateSwissPhone(raw) {
+  // Strip spaces, dashes, dots
+  const cleaned = raw.replace(/[\s\-\.]/g, '');
+  // Patterns: 07XXXXXXXX, +417XXXXXXXX, 00417XXXXXXXX, 04XXXXXXXX (landline)
+  const patterns = [
+    /^(07[5-9])\d{7}$/,           // Mobile: 075–079
+    /^(\+41)(7[5-9])\d{7}$/,      // +41 mobile
+    /^(0041)(7[5-9])\d{7}$/,      // 0041 mobile
+    /^(0[2-9]\d)\d{7}$/,          // Landline
+    /^(\+41)([2-9]\d)\d{7}$/,     // +41 landline
+  ];
+  return patterns.some(p => p.test(cleaned));
+}
+
+function validateEmail(raw) {
+  if (!raw.trim()) return true; // optional
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
+}
+
+function setErr(field, msg) {
+  const e = document.getElementById('e-' + field);
+  const f = document.getElementById('f-' + field);
+  if (e) { safeText(e, '⚠ ' + msg); e.style.display = 'block'; }
+  if (f) f.classList.add('err');
+}
+function clearErr(field) {
+  const e = document.getElementById('e-' + field);
+  const f = document.getElementById('f-' + field);
+  if (e) { e.style.display = 'none'; }
+  if (f) f.classList.remove('err');
+}
+function clearFormErrors() {
+  ['street','plz','city','name','phone','email','general'].forEach(f => clearErr(f));
+}
+
+function validateForm() {
+  clearFormErrors();
+  let valid = true;
+
+  if (orderType === 'delivery') {
+    // GÜVENLIK: sanitizeInput ile kontrol karakterlerini temizle
+    const street = sanitizeInput(document.getElementById('f-street').value, 120);
+    const plz    = sanitizeInput(document.getElementById('f-plz').value, 4);
+    const city   = sanitizeInput(document.getElementById('f-city').value, 60);
+    if (!street) { setErr('street', 'Strasse erforderlich'); valid = false; }
+    else if (street.length > 120) { setErr('street', 'Max. 120 Zeichen'); valid = false; }
+    // GÜVENLIK: PLZ sadece tam olarak 4 rakam olabilir
+    if (!/^\d{4}$/.test(plz)) { setErr('plz', 'PLZ: 4 Ziffern'); valid = false; }
+    if (!city || city.length < 2) { setErr('city', 'Ort erforderlich'); valid = false; }
+    // GÜVENLIK: şehir adında sadece harf, rakam, boşluk, tire, nokta
+    else if (!/^[\p{L}0-9\s\-\.]+$/u.test(city)) { setErr('city', 'Ungültiger Ort'); valid = false; }
+  }
+
+  const name = sanitizeInput(document.getElementById('f-name').value, 60);
+  if (!name) { setErr('name', 'Name erforderlich'); valid = false; }
+  else if (name.length > 60) { setErr('name', 'Max. 60 Zeichen'); valid = false; }
+  // GÜVENLIK: isimde script tag, HTML yok
+  else if (/<|>|script|javascript/i.test(name)) { setErr('name', 'Ungültiger Name'); valid = false; }
+
+  const phone = sanitizeInput(document.getElementById('f-phone').value, 20);
+  if (!phone) { setErr('phone', 'Telefonnummer erforderlich'); valid = false; }
+  else if (!validateSwissPhone(phone)) {
+    setErr('phone', 'Ungültige Nummer (z.B. 079 123 45 67)'); valid = false;
+  }
+
+  const email = sanitizeInput(document.getElementById('f-email').value, 120);
+  if (email && !validateEmail(email)) { setErr('email', 'Ungültige E-Mail-Adresse'); valid = false; }
+
+  // GÜVENLIK: e-mail'de tehlikeli pattern yok
+  if (email && /<|>|javascript:|data:/i.test(email)) { setErr('email', 'Ungültige E-Mail-Adresse'); valid = false; }
+
+  // Lieferung minimum sipariş
+  if (orderType === 'delivery' && cartTotal() < storeMinOrder) {
+    setErr('general', 'Mindestbestellwert für Lieferung: CHF ' + storeMinOrder.toFixed(2) + ' (aktuell: CHF ' + cartTotal().toFixed(2) + ')');
+    valid = false;
+  }
+
+  // GÜVENLİK: sepet içeriği bütünlük kontrolü — prototype pollution da engellenir
+  for (const rawCi of cart) {
+    const ci = safeClone(rawCi); // prototype pollution koruması
+    if (!ci) { setErr('general', 'Fehler: Bitte Seite neu laden.'); valid = false; break; }
+    const orig = findItem(ci.id);
+    if (!orig || safePrice(orig.price) !== safePrice(ci.price)) {
+      setErr('general', 'Fehler: Bitte Seite neu laden und erneut versuchen.');
+      valid = false;
+      break;
+    }
+  }
+
+  return valid;
+}
+
+/* ── SUBMIT ORDER — GitHub Pages: telefon yönlendirme ─────────── */
+let _submitting = false;
+function submitOrder() {
+  // GitHub Pages — online sipariş yok, telefona yönlendir
+  showToast('📞 Online sipariş için lütfen arayın: 044 911 53 53');
+  const errEl = document.getElementById('e-general');
+  if (errEl) {
+    errEl.textContent = 'Online-Bestellung ist derzeit nicht verfügbar. Bitte rufen Sie uns an: 044 911 53 53';
+    errEl.style.display = 'block';
+  }
+  return;
+
+  // ── Payload hazırla ──────────────────────────────────────
+  const name  = sanitizeInput(document.getElementById('f-name').value,  60);
+  const phone = sanitizeInput(document.getElementById('f-phone').value, 20);
+  const email = sanitizeInput(document.getElementById('f-email').value, 120);
+  const notes = sanitizeInput(document.getElementById('f-notes').value, 300);
+
+  const customer = { name, phone };
+  if (email) customer.email = email;
+  if (orderType === 'delivery') {
+    customer.street = sanitizeInput(document.getElementById('f-street').value, 120);
+    customer.plz    = sanitizeInput(document.getElementById('f-plz').value,    4);
+    customer.city   = sanitizeInput(document.getElementById('f-city').value,   60);
+  }
+
+  const payload = {
+    orderType,
+    payMethod,
+    customer,
+    notes,
+    cart: cart.map(item => ({
+      id:         item.id,
+      qty:        item.qty,
+      name:       item.name,
+      extras:     (item.optsLabels || [])
+                    .filter(l => l.startsWith('Extra '))
+                    .map(l => {
+                      const map = {
+                        'Extra Käse':   'extra_cheese',
+                        'Extra Sauce':  'extra_sauce',
+                        'Extra Scharf': 'extra_spicy',
+                        'Extra Salat':  'extra_salat',
+                      };
+                      return map[l] || null;
+                    }).filter(Boolean),
+      optsLabels: item.optsLabels || [],
+    })),
+  };
+
+  // ── API isteği ───────────────────────────────────────────
+  fetch('/api/orders', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(payload),
+  })
+  .then(async res => {
+    const data = await res.json().catch(() => ({}));
+
+    _submitting = false;
+    if (btn) {
+      btn.disabled = false;
+      if (orderType === 'delivery') btn.textContent = 'Lieferung bestellen 🛵';
+      else btn.textContent = 'Jetzt bestellen 🍕';
+    }
+
+    if (!res.ok || !data.ok) {
+      // Sunucu tarafı hata — kullanıcıya göster
+      setErr('general', data.error || 'Fehler beim Senden. Bitte erneut versuchen.');
+      return;
+    }
+
+    // ── Başarı ───────────────────────────────────────────
+    document.getElementById('co-form').style.display = 'none';
+    document.getElementById('co-success').style.display = 'block';
+    safeText(document.getElementById('co-title'), '✅ Bestellung aufgegeben!');
+    safeText(document.getElementById('css-title'), 'Danke, ' + name + '!');
+    safeText(document.getElementById('css-num'), 'Bestellnummer: ' + data.orderNum);
+    safeText(
+      document.getElementById('css-eta'),
+      orderType === 'delivery'
+        ? '⏱ Lieferung ca. ' + (data.eta || 40) + ' Min · SMS-Bestätigung folgt'
+        : '⏱ Abholung ca. ' + (data.eta || 20) + ' Min · SMS-Bestätigung folgt'
+    );
+
+    clearCart();
+    ['f-street','f-plz','f-city','f-name','f-phone','f-email','f-notes'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    setTimeout(closeCheckout, 4500);
+  })
+  .catch(err => {
+    // Ağ hatası (offline, timeout vs.)
+    _submitting = false;
+    if (btn) {
+      btn.disabled = false;
+      if (orderType === 'delivery') btn.textContent = 'Lieferung bestellen 🛵';
+      else btn.textContent = 'Jetzt bestellen 🍕';
+    }
+    setErr('general', 'Netzwerkfehler. Bitte Verbindung prüfen und erneut versuchen.');
+    console.error('[order]', err.message);
+  });
+}
+
+/* ── SCROLL BUTTONS ────────────────────────────────────────────── */
+function scrollCatTabs(dir) {
+  const el = document.getElementById('cat-tabs');
+  if (el) el.scrollBy({ left: dir * 280, behavior: 'smooth' });
+}
+
+/* ── TOAST ─────────────────────────────────────────────────────── */
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  safeText(t, msg);
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ── HELPER ────────────────────────────────────────────────────── */
+/* GÜVENLIK: findItem — sadece VALID_IDS whitelist'inden geçen ID'ler kabul edilir */
+function findItem(id) {
+  const numId = Number(id);
+  if (!Number.isInteger(numId) || !VALID_IDS.has(numId)) return null;
+  return Object.values(MENU).flat().find(i => i.id === numId) || null;
+}
+
+/* ── KEYBOARD NAV (Escape key) ─────────────────────────────────── */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (document.getElementById('legal-modal').classList.contains('open')) { closeLegal(); return; }
+  if (document.getElementById('opts-modal').classList.contains('show')) { closeOpts(); return; }
+  if (document.getElementById('co-modal').classList.contains('show')) { closeCheckout(); return; }
+  if (document.getElementById('cart-drawer').classList.contains('show')) { closeCart(); return; }
+});
+
+/* ── IMPRESSUM / DATENSCHUTZ ────────────────────────────────────── */
+const LEGAL_CONTENT = {
+
+  // ══════════════════════════════════════════════
+  //  IMPRESSUM
+  // ══════════════════════════════════════════════
+  impressum: {
+    title: 'Impressum',
+    html: `
+      <p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:16px">
+        Gemäss Art. 10 DSG (Bundesgesetz über den Datenschutz) und Art. 3 UWG
+      </p>
+
+      <h3>Angaben zum Unternehmen</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px">
+        <tr style="background:rgba(255,255,255,.06)"><td style="padding:7px 10px;color:rgba(255,255,255,.5);width:40%">Unternehmensname</td><td style="padding:7px 10px">MyBistro</td></tr>
+        <tr><td style="padding:7px 10px;color:rgba(255,255,255,.5)">Adresse</td><td style="padding:7px 10px">Usterstrasse 89, 8620 Wetzikon ZH, Schweiz</td></tr>
+        <tr style="background:rgba(255,255,255,.06)"><td style="padding:7px 10px;color:rgba(255,255,255,.5)">Telefon</td><td style="padding:7px 10px"><a href="tel:0449115353" style="color:var(--gold)">+41 44 911 53 53</a></td></tr>
+        <tr><td style="padding:7px 10px;color:rgba(255,255,255,.5)">E-Mail</td><td style="padding:7px 10px"><a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a></td></tr>
+        <tr style="background:rgba(255,255,255,.06)"><td style="padding:7px 10px;color:rgba(255,255,255,.5)">Website</td><td style="padding:7px 10px"><a href="https://mybistro.ch" style="color:var(--gold)">mybistro.ch</a></td></tr>
+        <tr><td style="padding:7px 10px;color:rgba(255,255,255,.5)">Kanton</td><td style="padding:7px 10px">Zürich, Schweiz</td></tr>
+      </table>
+
+      <h3>Verantwortliche Person</h3>
+      <p>Verantwortlich für den Inhalt: MyBistro, Usterstrasse 89, 8620 Wetzikon</p>
+
+      <h3>Datenschutzbeauftragter</h3>
+      <p>MyBistro hat aufgrund der Unternehmensgrösse keinen formellen Datenschutzbeauftragten bestellt.
+      Anfragen richten Sie bitte an: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a></p>
+
+      <h3>Aufsichtsbehörde</h3>
+      <p>Eidgenössischer Datenschutz- und Öffentlichkeitsbeauftragter (EDOEB)<br>
+      Feldeggweg 1, 3003 Bern<br>
+      <a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener" style="color:var(--gold)">www.edoeb.admin.ch</a></p>
+
+      <h3>Haftungsausschluss</h3>
+      <p><strong>Inhalt der Website:</strong> Die Inhalte dieser Website wurden mit grösster Sorgfalt erstellt. Wir übernehmen jedoch keine Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Preisangaben sind unverbindlich und können sich jederzeit ändern.</p>
+      <p><strong>Externe Links:</strong> Diese Website enthält Links zu externen Websites. Für die Inhalte verlinkter Seiten ist stets der jeweilige Anbieter verantwortlich. Eine permanente inhaltliche Kontrolle ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar.</p>
+      <p><strong>Urheberrecht:</strong> Die durch MyBistro erstellten Inhalte und Werke unterliegen dem Schweizer Urheberrecht. Vervielfältigung und Verbreitung ausserhalb der gesetzlichen Grenzen bedürfen der schriftlichen Zustimmung von MyBistro.</p>
+
+      <h3>Fleischherkunft (Informationspflicht gemäss LMG/LGV)</h3>
+      <p>Poulet (Huhn): Schweiz und Brasilien &nbsp;·&nbsp;
+         Lamm: Neuseeland und Australien &nbsp;·&nbsp;
+         Kalb und Rind: Schweiz</p>
+
+      <p style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.3)">Stand: März 2026</p>
+    `
+  },
+
+  // ══════════════════════════════════════════════
+  //  DATENSCHUTZERKLÄRUNG
+  // ══════════════════════════════════════════════
+  datenschutz: {
+    title: 'Datenschutzerklärung',
+    html: `
+      <p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:4px">
+        Konform mit dem Bundesgesetz über den Datenschutz (nDSG, SR 235.1), in Kraft seit 1. September 2023
+      </p>
+      <div style="background:rgba(72,149,239,.12);border:1px solid rgba(72,149,239,.25);border-radius:8px;padding:12px 14px;margin-bottom:20px;font-size:13px">
+        <strong style="color:#7ab8f5">Kurzfassung:</strong>
+        Wir erheben nur die Daten, die wir benötigen. Wir verkaufen Ihre Daten nicht.
+        Sie haben jederzeit das Recht auf Auskunft, Korrektur und Löschung.
+        Fragen: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a>
+      </div>
+
+      <h3>1. Verantwortliche Stelle</h3>
+      <p>MyBistro &nbsp;·&nbsp; Usterstrasse 89, 8620 Wetzikon, Schweiz<br>
+      E-Mail: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a> &nbsp;·&nbsp;
+      Tel: <a href="tel:0449115353" style="color:var(--gold)">+41 44 911 53 53</a></p>
+
+      <h3>2. Grundsätze der Datenbearbeitung</h3>
+      <p>Wir bearbeiten Personendaten nach den Grundsätzen der Rechtmässigkeit, Zweckbindung, Datensparsamkeit, Richtigkeit, Speicherbegrenzung und Vertraulichkeit.</p>
+
+      <h3>3. Welche Daten wir erheben</h3>
+
+      <p><strong>3.1 Online-Bestellung</strong></p>
+      <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px">
+        <tr style="background:rgba(255,255,255,.1)">
+          <th style="padding:6px 9px;text-align:left;color:rgba(255,255,255,.7)">Datenkategorie</th>
+          <th style="padding:6px 9px;text-align:left;color:rgba(255,255,255,.7)">Zweck</th>
+          <th style="padding:6px 9px;text-align:left;color:rgba(255,255,255,.7)">Aufbewahrung</th>
+        </tr>
+        <tr><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Name, Telefon, E-Mail</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Bestellabwicklung, Rückfragen</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">90 Tage</td></tr>
+        <tr style="background:rgba(255,255,255,.03)"><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Lieferadresse</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Lieferung</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">90 Tage</td></tr>
+        <tr><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Bestellinhalt</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Erfüllung der Bestellung</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">90 Tage</td></tr>
+        <tr style="background:rgba(255,255,255,.03)"><td style="padding:6px 9px">IP-Adresse (anonymisiert)</td><td style="padding:6px 9px">Sicherheit</td><td style="padding:6px 9px">30 Tage</td></tr>
+      </table>
+      <p style="font-size:12px;color:rgba(255,255,255,.5)">Rechtsgrundlage: Vertragserfüllung (Art. 6 nDSG). Buchhaltungsrelevante Daten: 10 Jahre (MWSTG).</p>
+
+      <p><strong>3.2 Website-Besuch</strong></p>
+      <p>Beim Besuch werden technische Daten automatisch erfasst (IP-Adresse, Browser, Datum/Uhrzeit). Rechtsgrundlage: Berechtigtes Interesse (Betrieb und Sicherheit der Website).</p>
+
+      <h3>4. Cookies</h3>
+      <p>Diese Website verwendet ausschliesslich <strong>technisch notwendige Cookies</strong> (Session-Management, Warenkorb). Es werden <strong>keine Tracking- oder Marketing-Cookies</strong> eingesetzt.</p>
+      <p>Sollten künftig Analyse-Tools (z.B. Google Analytics) eingesetzt werden, wird dieser Abschnitt aktualisiert und Ihre Einwilligung eingeholt.</p>
+
+      <h3>5. SMS-Benachrichtigungen (Twilio)</h3>
+      <p>Bestellbestätigungen werden per SMS über <strong>Twilio Inc.</strong> (375 Beale Street, San Francisco, CA 94105, USA) versendet. Dabei werden Telefonnummer und Bestellnummer übertragen. Der Datentransfer in die USA erfolgt gemäss Standardvertragsklauseln (SCCs). Rechtsgrundlage: Vertragserfüllung. Sie können den SMS-Empfang ablehnen, indem Sie keine Telefonnummer angeben.</p>
+      <p><a href="https://www.twilio.com/en-us/legal/privacy" target="_blank" rel="noopener" style="color:var(--gold)">Datenschutzrichtlinie Twilio →</a></p>
+
+      <h3>6. Hosting (Railway Inc.)</h3>
+      <p>Unsere Website wird bei <strong>Railway Inc.</strong> (USA) gehostet. Dabei werden technische Zugriffsdaten (IP-Adresse, Datum/Uhrzeit) verarbeitet. Datentransfer in die USA gemäss SCCs.</p>
+
+      <h3>7. Internationale Datenübermittlung</h3>
+      <p>Einige Dienstleister (Twilio, Railway) befinden sich in den USA. Wir stellen durch Standardvertragsklauseln (SCCs) der EU-Kommission sicher, dass Ihre Daten ausreichend geschützt sind.</p>
+
+      <h3>8. Datensicherheit</h3>
+      <p>Wir schützen Ihre Daten durch HTTPS-Verschlüsselung (TLS 1.2+), Zugangsbeschränkungen, regelmässige Datensicherung und automatische Löschroutinen.</p>
+
+      <h3>9. Ihre Rechte nach nDSG</h3>
+      <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px">
+        <tr style="background:rgba(255,255,255,.1)">
+          <th style="padding:6px 9px;text-align:left;color:rgba(255,255,255,.7)">Recht</th>
+          <th style="padding:6px 9px;text-align:left;color:rgba(255,255,255,.7)">Inhalt</th>
+        </tr>
+        <tr><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Auskunft (Art. 25)</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Bestätigung und Kopie Ihrer Daten</td></tr>
+        <tr style="background:rgba(255,255,255,.03)"><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Berichtigung (Art. 32)</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Korrektur unrichtiger Daten</td></tr>
+        <tr><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Löschung (Art. 32)</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Löschung Ihrer Daten (soweit rechtlich möglich)</td></tr>
+        <tr style="background:rgba(255,255,255,.03)"><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Datenherausgabe (Art. 28)</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Daten in maschinenlesbarem Format</td></tr>
+        <tr><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Widerspruch</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Gegen Bearbeitung bei berechtigtem Interesse</td></tr>
+        <tr style="background:rgba(255,255,255,.03)"><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Einwilligung widerrufen</td><td style="padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.06)">Jederzeit, ohne Begründung</td></tr>
+        <tr><td style="padding:6px 9px">Beschwerde (Art. 49)</td><td style="padding:6px 9px"><a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener" style="color:var(--gold)">EDOEB — www.edoeb.admin.ch</a></td></tr>
+      </table>
+      <p style="font-size:12px;color:rgba(255,255,255,.5)">Antwortfrist: In der Regel innert 30 Tagen. Anfragen an: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a></p>
+
+      <h3>10. Aufbewahrungsfristen</h3>
+      <p>Online-Bestelldaten: 90 Tage &nbsp;·&nbsp; Buchhaltung: 10 Jahre (MWSTG) &nbsp;·&nbsp;
+      Server-Logs: 30 Tage &nbsp;·&nbsp; Newsletter: bis Abmeldung + 3 Monate</p>
+
+      <h3>11. Änderungen dieser Erklärung</h3>
+      <p>Wir behalten uns vor, diese Datenschutzerklärung jederzeit anzupassen. Die jeweils aktuelle Version ist auf mybistro.ch veröffentlicht.</p>
+
+      <p style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.3)">
+        Stand: März 2026 &nbsp;·&nbsp; nDSG (SR 235.1) konform
+      </p>
+    `
+  },
+
+  // ══════════════════════════════════════════════
+  //  PRIVACY POLICY (ENGLISH)
+  // ══════════════════════════════════════════════
+  privacy: {
+    title: 'Privacy Policy',
+    html: `
+      <p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:4px">
+        Compliant with the Swiss Federal Act on Data Protection (nFADP / nDSG, SR 235.1), in force since 1 September 2023
+      </p>
+      <div style="background:rgba(72,149,239,.12);border:1px solid rgba(72,149,239,.25);border-radius:8px;padding:12px 14px;margin-bottom:20px;font-size:13px">
+        <strong style="color:#7ab8f5">Summary:</strong>
+        We only collect data we need. We do not sell your data.
+        You have the right to access, correct and delete your data at any time.
+        Questions: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a>
+      </div>
+
+      <h3>1. Data Controller</h3>
+      <p>MyBistro &nbsp;·&nbsp; Usterstrasse 89, 8620 Wetzikon, Switzerland<br>
+      Email: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a></p>
+
+      <h3>2. Data We Collect</h3>
+      <p><strong>Online orders:</strong> Name, phone number, email (optional), delivery address, order details. Retained 90 days. Legal basis: contract performance (Art. 6 nFADP).</p>
+      <p><strong>Website visit:</strong> Technical data (IP address, browser, date/time) collected automatically. Legal basis: legitimate interest.</p>
+
+      <h3>3. Cookies</h3>
+      <p>We use only <strong>strictly necessary cookies</strong> (session management, shopping cart). No tracking or marketing cookies are used.</p>
+
+      <h3>4. SMS Notifications (Twilio)</h3>
+      <p>Order confirmations are sent via <strong>Twilio Inc.</strong> (San Francisco, CA, USA). Phone number and order number are transferred to Twilio. Transfer to USA based on Standard Contractual Clauses (SCCs). You may decline SMS by not providing a phone number.</p>
+
+      <h3>5. Hosting (Railway Inc.)</h3>
+      <p>Our website is hosted by <strong>Railway Inc.</strong> (USA). Technical access data is processed there. Transfer to USA based on SCCs.</p>
+
+      <h3>6. Your Rights under nFADP</h3>
+      <p>You have the right to: <strong>access</strong> your data (Art. 25) · <strong>rectify</strong> inaccurate data · <strong>erasure</strong> of your data · <strong>data portability</strong> (Art. 28) · <strong>object</strong> to processing · <strong>withdraw consent</strong> at any time · <strong>lodge a complaint</strong> with the FDPIC (<a href="https://www.edoeb.admin.ch" target="_blank" rel="noopener" style="color:var(--gold)">edoeb.admin.ch</a>).</p>
+      <p style="font-size:12px;color:rgba(255,255,255,.5)">Response time: Generally within 30 days. Contact: <a href="mailto:info@mybistro.ch" style="color:var(--gold)">info@mybistro.ch</a></p>
+
+      <h3>7. Data Security</h3>
+      <p>HTTPS encryption (TLS 1.2+), access restrictions, regular backups, and automatic deletion routines protect your data.</p>
+
+      <h3>8. Changes</h3>
+      <p>We may update this Privacy Policy at any time. The current version is always published at mybistro.ch.</p>
+
+      <p style="margin-top:20px;font-size:11px;color:rgba(255,255,255,.3)">
+        Last updated: March 2026 &nbsp;·&nbsp; Compliant with nFADP (SR 235.1)
+      </p>
+    `
+  }
+};
+
+function openLegal(type) {
+  const content = LEGAL_CONTENT[type];
+  if (!content) return;
+  document.getElementById('legal-title').textContent = content.title;
+  document.getElementById('legal-body-content').innerHTML = content.html;
+  document.getElementById('legal-mbg').classList.add('open');
+  document.getElementById('legal-modal').classList.add('open');
+  document.getElementById('legal-modal').focus();
+}
+
+function closeLegal() {
+  document.getElementById('legal-mbg').classList.remove('open');
+  document.getElementById('legal-modal').classList.remove('open');
+}
+
+/* ── COOKIE BANNER ──────────────────────────────────────────────── */
+(function() {
+  var shouldShow = false;
+  try { shouldShow = !localStorage.getItem('mb_cookie_ok'); }
+  catch(e) { shouldShow = true; }
+  if (shouldShow) {
+    setTimeout(() => {
+      const b = document.getElementById('cookie-banner');
+      if (b) b.classList.add('show');
+    }, 1200);
+  }
+})();
+
+function acceptCookies() {
+  try { localStorage.setItem('mb_cookie_ok', '1'); } catch(e) {}
+  const b = document.getElementById('cookie-banner');
+  if (b) { b.classList.remove('show'); }
+}
+</script>
+
+<!-- ══ IMPRESSUM / DATENSCHUTZ MODAL ═══════════════════════════ -->
+<div class="legal-mbg" id="legal-mbg" onclick="closeLegal()" aria-hidden="true"></div>
+<div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" tabindex="-1">
+  <div class="legal-sheet">
+    <div class="legal-handle" aria-hidden="true"></div>
+    <div class="legal-head">
+      <h2 id="legal-title">Impressum</h2>
+      <button class="legal-close" onclick="closeLegal()" aria-label="Schließen">✕ Schließen</button>
+    </div>
+    <div class="legal-body" id="legal-body-content"></div>
+  </div>
+</div>
+
+<!-- ══ COOKIE BANNER ════════════════════════════════════════════ -->
+<div id="cookie-banner" role="alert" aria-live="polite">
+  <span class="cookie-txt">
+    Diese Website verwendet technisch notwendige Cookies zur Bestellabwicklung. Keine Tracking-Cookies.
+    <button onclick="openLegal('datenschutz')" style="background:none;border:none;color:var(--gold);cursor:pointer;font-size:13px;font-family:inherit;padding:0;text-decoration:underline">Datenschutz</button>
+  </span>
+  <button class="cookie-btn" onclick="acceptCookies()">Verstanden</button>
+</div>
+</body>
+</html>
